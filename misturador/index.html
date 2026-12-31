@@ -21,6 +21,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}h1{font-size:32px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 [hidden]{display:none!important}textarea::placeholder{color:var(--soft);opacity:1}
+.pn{border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;max-height:440px;overflow:auto}.pn p{margin:0 0 10px;max-width:68ch}.pn ul{margin:0 0 10px;padding-left:20px}.pn li{margin-bottom:4px}.pn h3{font-size:17px;line-height:1.25;margin:16px 0 4px}.pn>h3:first-child{margin-top:0}.pn>:last-child{margin-bottom:0}
+#salvar label{display:block;font-weight:500;margin-bottom:6px}#salvar p{margin-top:10px;color:var(--soft);font-size:15px}#nome{flex:1 1 180px;min-height:44px;font:16px Rubik,system-ui,sans-serif;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#arq [aria-expanded=true]{border-color:var(--act);color:var(--act)}
 #tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line)}#tabs button{border:0;border-radius:0;background:none;color:var(--soft);margin-bottom:-2px;border-bottom:4px solid transparent}#tabs [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--act)}
 #fx{display:contents}#insp{order:1}#fpal [data-t]{touch-action:none;cursor:grab;border-width:2px}
 [data-t=ini],[data-t=fim]{--f:light-dark(#dde4ea,#36444f)}[data-t=acao]{--f:light-dark(#cfe8fb,#12405f)}[data-t=dec]{--f:light-dark(#ffd9ec,#5a1f42)}
@@ -59,16 +61,25 @@ textarea{border:0;background:none;color:transparent;caret-color:var(--ink);resiz
 <main>
 <section id="prog">
 <a id="volta" href="../">Laboratório de Algoritmos UniSENAI</a>
-<div class="top"><h1>Misturador químico</h1>
-<select id="ex" aria-label="Carregar exemplo"><option value="">Exemplos…</option></select></div>
+<div class="top"><h1>Misturador químico</h1></div>
+<div class="row" id="arq"><button id="ben" aria-expanded="false" aria-controls="enun">Enunciado</button><button id="bsv" aria-expanded="false" aria-controls="salvar">Salvar</button><button id="bop">Abrir</button><select id="ex" aria-label="Carregar exemplo"><option value="">Exemplos…</option></select></div>
+<div id="enun" class="pn" hidden><h3>Situação</h3><p>Uma indústria química fabrica um produto misturando dois reagentes em um tanque de 1000 L. Hoje, um técnico controla as válvulas olhando os mostradores.</p><p>A mistura de B em A libera calor. Em alguns turnos, a pressa para completar o tanque fez a temperatura subir demais; em outros, o produto foi para o envase ainda quente. A empresa quer lotes iguais em todos os turnos e chamou seu grupo para automatizar o processo.</p>
+<h3>O problema</h3><p><b>Como produzir lotes sempre iguais, no menor tempo possível, sem perder o controle da temperatura?</b></p>
+<h3>O que se sabe</h3><ul><li>A receita é metade do tanque com o reagente A e o restante com o reagente B. A entra primeiro.</li><li><b>VA</b> e <b>VB</b> são as válvulas de entrada, <b>VE</b> é a saída para o envase e <b>M</b> é o motor do agitador.</li><li><b>SN</b> informa o nível em litros e <b>ST</b> a temperatura em °C.</li><li>O agitador ajuda a mistura a esfriar.</li><li><b>emergencia</b> é um botão com trava: envia 1 desde que é apertado até ser solto.</li></ul>
+<h3>O que a solução precisa garantir</h3><ul><li>O reagente B entra em bateladas de 100 L, com o agitador ligado a partir da metade do tanque.</li><li>Nenhuma batelada começa com a mistura a 100 °C ou mais.</li><li>O produto só sai com o tanque cheio e a mistura abaixo de 50 °C, e a agitação continua até lá.</li><li>O agitador não fica ligado com o tanque vazio.</li><li><b>Desafio extra:</b> com a emergência acionada, as válvulas fecham e o agitador para em até 3 segundos. Ao soltar o botão, o mesmo lote continua.</li></ul>
+<h3>Discutam antes de programar</h3><ul><li>Como saber que entraram 100 L, se o sensor mostra o nível total?</li><li>O que o programa deve fazer enquanto espera a mistura esfriar?</li><li>Esperar um tempo fixo funcionaria em um dia mais quente?</li></ul>
+<h3>Entrega</h3><p>O arquivo salvo aqui, com o fluxograma e o pseudocódigo, e uma explicação curta das decisões do grupo.</p>
+<h3>Depois de testar</h3><p>Onde o processo perde mais tempo? O que daria para mudar sem desrespeitar os limites?</p></div>
+<form id="salvar" class="pn" hidden><label for="nome">Seu nome</label><div class="row"><input id="nome" autocomplete="off" maxlength="60"><button class="main">Baixar arquivo</button></div><p>O arquivo guarda o pseudocódigo, o fluxograma, seu nome e a data. Use o botão Abrir para continuar depois.</p></form>
+<input type="file" id="arqin" accept=".json,application/json" hidden aria-label="Abrir arquivo salvo">
 <div id="tabs" role="group" aria-label="Forma de programar"><button id="mc" aria-pressed="true">Pseudocódigo</button><button id="mf" aria-pressed="false">Fluxograma</button></div>
 <div class="row"><button class="main" id="run">Executar</button><button id="step">Passo</button><button id="reset">Reiniciar</button><button id="clear">Limpar</button>
-<select id="speed" aria-label="Velocidade"><option value="3">Devagar</option><option value="12" selected>Normal</option><option value="60">Rápido</option></select><label id="esl"><input type="checkbox" id="esc" checked>Mostrar barras</label></div>
+<select id="speed" aria-label="Velocidade"><option value="6">Devagar</option><option value="24" selected>Normal</option><option value="120">Rápido</option></select><label id="esl"><input type="checkbox" id="esc" checked>Mostrar barras</label></div>
 <div id="ed"><div id="gut" aria-hidden="true"><div id="num"></div><div id="bars"></div></div><div id="in"><div id="mark"></div><pre id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Pseudocódigo" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="Escreva seu programa aqui"></textarea></div></div>
 <div id="fx" hidden><div class="row" id="fpal"><button data-t="ini">Início</button><button data-t="acao">Ação</button><button data-t="dec">Decisão</button><button data-t="fim">Fim</button><button id="undo">Desfazer</button></div>
 <div id="cv"><svg id="fs" tabindex="0" role="application" aria-label="Fluxograma"></svg><p id="vazio">Arraste os blocos para cá. Depois puxe uma seta da bolinha de saída até o próximo bloco.</p></div>
 <div id="insp"></div></div>
-<p id="say" role="status">Monte sua lógica e clique em Executar.</p>
+<p id="say" role="status">Leia o enunciado, monte sua lógica e clique em Executar.</p>
 <div id="out" aria-label="Saída do escreva"></div>
 <div class="row" id="pal" aria-label="Inserir comando"></div>
 </section>
@@ -81,6 +92,7 @@ svg .p rect{fill:light-dark(#fff,#0f1a24);stroke:var(--sceneink);stroke-width:1.
 #pas{transform-origin:300px 0}.go #pas{animation:r .5s linear infinite alternate}@keyframes r{to{transform:scaleX(-1)}}
 #mb{fill:light-dark(#8b98a3,#6b7883)}.go #mb{fill:#1fbf6b}.vl .g{fill:light-dark(#fff,#1a1238)}.vl.ab .g{fill:#1fbf6b}.jt{display:none}.vl.ab .jt{display:block}
 .p.hot rect{fill:#c4201d}.p.hot text{fill:#fff!important}.paused *{animation-play-state:paused!important}
+#emg{align-self:flex-start;background:#c4201d;color:#fff;border:3px solid #5e0d0b;border-radius:26px;font-weight:700;min-height:48px;padding:0 22px}#emg[aria-pressed=true]{background:#5e0d0b}.emg .sem{animation-play-state:paused}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.nums b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}.nums span{font-size:14px;line-height:1.25;display:block}.bad b,#flt{color:light-dark(#a3100d,#ff9d95)}
 #flt{font-weight:500;min-height:24px}
 .sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}.sl label{font-size:15px}.sl output{float:right;font-variant-numeric:tabular-nums}
@@ -100,8 +112,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#5b32c
 <path d="M278 104L270 122H330L322 104Z" fill="var(--sceneink)"/><circle id="mb" cx="300" cy="72" r="36" stroke="var(--sceneink)" stroke-width="5"/><text x="300" y="70" text-anchor="middle" class="big" style="fill:#fff">M</text><text id="mt" x="300" y="88" text-anchor="middle" style="fill:#fff;font-size:12.5px"></text>
 <g id="va" class="vl"><path d="M110 78V54M98 54H122" stroke="var(--sceneink)" stroke-width="4"/><path class="g" d="M93 64L127 92V64L93 92Z" stroke="var(--sceneink)" stroke-width="3" stroke-linejoin="round"/><text x="110" y="42" text-anchor="middle"></text></g><g id="vb" class="vl"><path d="M490 78V54M478 54H502" stroke="var(--sceneink)" stroke-width="4"/><path class="g" d="M473 64L507 92V64L473 92Z" stroke="var(--sceneink)" stroke-width="3" stroke-linejoin="round"/><text x="490" y="42" text-anchor="middle"></text></g><g id="ve" class="vl"><path d="M515 372V348M503 348H527" stroke="var(--sceneink)" stroke-width="4"/><path class="g" d="M498 358L532 386V358L498 386Z" stroke="var(--sceneink)" stroke-width="3" stroke-linejoin="round"/><text x="515" y="336" text-anchor="middle"></text><path class="jt" d="M432 372H600" stroke="#7d4bb0" stroke-width="7" opacity=".85"/></g>
 <g id="pst" class="p"><path d="M150 238H172" stroke="var(--sceneink)" stroke-width="3"/><rect x="12" y="224" width="142" height="28" rx="14"/><text x="26" y="243"></text></g>
+<g id="pemg" class="p"><rect x="4" y="304" width="156" height="28" rx="14"/><circle cx="19" cy="318" r="7"/><text x="32" y="323"></text></g>
 <g id="psn" class="p"><path d="M150 278H172" stroke="var(--sceneink)" stroke-width="3"/><rect x="12" y="264" width="142" height="28" rx="14"/><text x="26" y="283"></text></g>
 </svg>
+<button id="emg" aria-pressed="false">Emergência</button>
 <div class="nums"><div><b id="nt"></b><span>tempo simulado</span></div><div><b id="nl"></b><span>lotes prontos</span></div><div><b id="nb"></b><span>bateladas de B neste lote</span></div><div id="bf"><b id="nf"></b><span>falhas</span></div></div>
 <p id="flt" role="status"></p>
 <div class="sl">
@@ -119,15 +133,16 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#5b32c
 #guia{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 40px}#guia h2{grid-column:1/-1}
 dl{margin:0}dt{font:700 15px/1.5 var(--mono);white-space:pre-wrap}dd{margin:0 0 14px;color:var(--soft)}
 </style>
-<section class="band" id="des"><div class="top"><div><h2>Desafios</h2><p>O mesmo programa precisa passar nas quatro situações.</p></div><button id="test">Testar meu programa</button></div><div id="lst"></div></section>
+<section class="band" id="des"><div class="top"><div><h2>Desafios</h2><p>O mesmo programa precisa passar nas quatro primeiras situações. A quinta é um desafio extra.</p></div><button id="test">Testar meu programa</button></div><div id="lst"></div></section>
 <section class="band" id="guia"><h2>Comandos</h2>
 <dl><dt>abrir VA
 fechar VA</dt><dd>Vale também para <code>VB</code> e <code>VE</code>. Aceita lista: <code>fechar VA, VB, VE</code>. <code>Abre</code> e <code>fecha</code> também funcionam.</dd>
 <dt>ligar M
 desligar M</dt><dd>Controla o agitador. <code>Liga</code> e <code>desliga</code> também funcionam.</dd>
-<dt>nivel_agora = le SN
-temp_agora = le ST</dt><dd>Guarda a leitura daquele instante: o nível em litros ou a temperatura em °C. A variável só muda em uma nova leitura.</dd>
-<dt>se (temp_agora &lt; 100) faca
+<dt>emergencia</dt><dd>Botão de emergência com trava: vale <code>1</code> desde que é apertado até ser solto. Ao soltar, o processo pode continuar.</dd>
+<dt>nivel = le SN
+temperatura = le ST</dt><dd>Guarda a leitura daquele instante: o nível em litros ou a temperatura em °C. A variável só muda em uma nova leitura.</dd>
+<dt>se (temperatura &lt; 100) faca
 senao se (…) faca
 senao
 fimse</dt><dd>Decide o caminho. O <code>senao</code> é opcional.</dd></dl>
@@ -143,13 +158,14 @@ enquanto (…) { … }</dt><dd>As chaves substituem <code>faca</code> e <code>fi
 <dt>esperar 2</dt><dd>Pausa o programa por 2 segundos simulados. O processo continua.</dd>
 <dt>Fluxograma</dt><dd>Arraste um bloco ou clique nele. Puxe a seta da bolinha até o próximo bloco. Para esperar em uma decisão, leve a seta de volta ao próprio bloco.</dd>
 <dt>Tab   Shift+Tab</dt><dd>Avança ou recua a linha. Para sair do editor pelo teclado, use Esc e depois Tab.</dd>
-<dt>// comentário</dt><dd>É ignorado. Acentos e maiúsculas são opcionais. Cada comando leva 0,2 s simulado.</dd></dl></section>
+<dt>marca = tempo_agora</dt><dd><code>tempo_agora</code> informa quantos segundos se passaram desde o início do programa. Para contar o tempo sem parar: <code>se (tempo_agora - marca &gt;= 1) faca</code>. <code>millis()</code>, em milissegundos, também funciona.</dd>
+<dt>// comentário</dt><dd>É ignorado. Acentos e maiúsculas são opcionais. Cada comando leva 0,1 s simulado.</dd></dl></section>
 <script>
 //LOGICA
-const DT=.2,MEIO=500,CHEIO=1000,MAX=1050,QA=20,QE=40;
+const DT=.1,MEIO=500,CHEIO=1000,MAX=1050,QA=20,QE=40;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const KW='inicio fim se entao senao fimse enquanto faca fimenquanto ligar desligar liga desliga abrir fechar abre fecha le esperar escreva e ou nao verdadeiro falso'.split(' ');
-const SENS=['sn','st'],VALV=['va','vb','ve'],ATU=[...VALV,'m'];
+const KW='inicio fim se entao senao fimse enquanto faca fimenquanto ligar desligar liga desliga abrir fechar abre fecha le esperar escreva millis tempo_agora e ou nao verdadeiro falso'.split(' ');
+const SENS=['sn','st','emergencia'],VALV=['va','vb','ve'],ATU=[...VALV,'m'];
 class Erro extends Error{constructor(m,l){super(m);this.line=l}}
 const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
 const near=(w,xs)=>{const b=xs.map(x=>[dist(w,x),x]).sort((a,b)=>a[0]-b[0])[0];return b&&b[0]&&b[0]<=(w.length>5?3:w.length>3?2:1)?` Você quis dizer "${b[1]}"?`:''};
@@ -189,7 +205,10 @@ throw new Erro(`Esperava um comando, mas encontrei ${show()}.`,l)}
 const bin=(sub,ops)=>function f(){let a=sub();while(pk().t!=='str'&&ops.includes(pk().v)&&pk().t!=='eof'){const o=T[i++];if(o.v==='=')throw new Erro('Um único "=" guarda um valor. Para comparar, use "==".',o.l);a={k:'bin',o:o.v,a,b:sub(),l:o.l}}return a};
 function un(){const s=pk();if(eat('-'))return{k:'neg',a:un(),l:s.l};return atom()}
 function atom(){const s=pk();if(eat('(')){const e=expr();need(')','para fechar o parêntese');return e}
-if(eat('le')){const p=eat('('),t=pk();if(!SENS.includes(t.v))throw new Erro('Depois de "le", indique o sensor: SN ou ST.',s.l);i++;if(p)need(')','para fechar o parêntese');return{k:'var',n:t.v,l:s.l}}
+if(eat('millis')){if(eat('('))need(')','para fechar o millis()');return{k:'ms',u:1}}
+if(is('tempo')&&T[i+1]&&T[i+1].v==='agora')i++,pk().v='tempo_agora';
+if(eat('tempo_agora')){if(eat('('))need(')','para fechar o parêntese');return{k:'ms',u:1000}}
+if(eat('le')){const p=eat('('),t=pk();if(!SENS.includes(t.v))throw new Erro('Depois de "le", indique o sensor: SN, ST ou emergencia.',s.l);i++;if(p)need(')','para fechar o parêntese');return{k:'var',n:t.v,l:s.l}}
 if(s.t==='num'||s.t==='str'){i++;return{k:'val',v:s.v}}
 if(eat('verdadeiro'))return{k:'val',v:true};if(eat('falso'))return{k:'val',v:false};
 if(s.t==='w'&&!KW.includes(s.v)){i++;return{k:'var',n:s.v,l:s.l}}
@@ -208,22 +227,22 @@ if(n.t==='acao'||n.t==='dec'){if(!n.s.trim())bad(n.t==='dec'?'Esta decisão est�
 try{if(n.t==='dec')c.c=parse(`se (${n.s}\n) { ligar m }`)[0].c;else{c.p=parse(n.s);if(c.p.some(x=>x.k==='se'||x.k==='enq'))throw new Erro('Para decidir ou repetir, use um bloco de decisão e as setas.',1)}}catch(e){if(e instanceof Erro)e.node=n.id;throw e}}
 if(n.t!=='fim')for(const p of n.t==='dec'?['a','b']:['a']){const e=g.e.find(e=>e.f===n.id&&e.p===p);if(!e)bad(n.t==='dec'?`A saída ${p==='a'?'Sim':'Não'} está sem seta.`:'A saída deste bloco está sem seta.',n);c[p]=e.t;q.push(by.get(e.t))}}
 return{ini:ini[0].id,m}}
-const fmt=v=>v===true?'verdadeiro':v===false?'falso':typeof v==='number'?String(+v.toFixed(3)).replace('.',','):v;
+const fmt=v=>v===true?'1':v===false?'0':typeof v==='number'?String(+v.toFixed(3)).replace('.',','):v;
 const bool=v=>v===1?true:v===0?false:v,same=(a,b)=>typeof a==='string'||typeof b==='string'?a===b:+a===+b;
-class Sim{constructor(o){Object.assign(this,{t:0,L:0,T:25,A:0,B:0,amb:25,qb:10,k:.02,va:false,vb:false,ve:false,m:false,bat:0,nb:0,lotes:0,rel:null,sA:0,seco:0,par:0,falhas:{},vars:{},out:[],line:0,node:null,msg:'',done:true,gen:null},o)}
+class Sim{constructor(o){Object.assign(this,{t:0,L:0,T:25,A:0,B:0,amb:25,qb:10,k:.02,va:false,vb:false,ve:false,m:false,bat:0,nb:0,lotes:0,rel:null,sA:0,seco:0,par:0,emergencia:false,emgs:[],emgT:0,falhas:{},vars:{},out:[],line:0,node:null,msg:'',done:true,gen:null},o)}
 load(p){for(const a of ATU)this[a]=false;this.vars={};this.out=[];this.line=0;this.node=null;this.done=false;this.gen=Array.isArray(p)?this.run(p):this.flow(p)}
 *flow(g){let n=g.m.get(g.ini);try{for(;;){this.node=n.id;if(n.t==='fim'){this.msg='Chegou ao Fim.';yield;return}
 if(n.t==='ini'){this.msg='O programa começou.';yield}else if(n.t==='dec'){const v=this.cond({c:n.c,l:1});this.msg=`A condição é ${v?'verdadeira: segue pelo Sim':'falsa: segue pelo Não'}.`;yield;if(!v){n=g.m.get(n.b);continue}}
 else for(const _ of this.run(n.p)){this.line=0;yield}
 n=g.m.get(n.a)}}catch(e){if(e instanceof Erro)e.node=n.id;throw e}}
-sensor(n){return n==='sn'?Math.round(this.L):Math.round(this.T*10)/10}
+sensor(n){return n==='emergencia'?this.emergencia:n==='sn'?Math.round(this.L):Math.round(this.T*10)/10}
 falha(k,m){this.falhas[k]=m}
 set(a,on){if(this[a]===on)return;this[a]=on;
-if(a==='vb'){if(on){this.bat=0;if(this.T>=100)this.falha('quente',`VB foi aberta com a mistura a ${Math.round(this.T)} °C.`)}
-else if(this.bat>1){this.nb++;if(this.bat<85&&this.L<970)this.falha('bat',`Uma batelada de B teve só ${Math.round(this.bat)} L.`)}}
+if(a==='vb'){if(on){if(this.meio){this.meio=false;if(this.bat>=85){this.nb++;this.bat=0;this.isento=true}return}this.isento=false;this.bat=0;if(this.T>=100)this.falha('quente',`VB foi aberta com a mistura a ${Math.round(this.T)} °C.`)}
+else if(this.emergencia)this.meio=true;else if(this.bat>1){this.nb++;if(this.bat<85&&this.L<970&&!this.isento)this.falha('bat',`Uma batelada de B teve só ${Math.round(this.bat)} L.`)}}
 if(a==='ve'&&on&&this.L>20&&!this.rel){const m=this.L<970?['saida',`VE foi aberta com o tanque em ${Math.round(this.L)} L.`]:this.T>=50?['saida',`O produto saiu a ${Math.round(this.T)} °C.`]:this.A<485||this.A>535?['prop',`O lote teve ${Math.round(this.A)} L de A em vez de 500 L.`]:null;this.rel={ok:!m};if(m)this.falha(...m)}}
 ev(e){const B=v=>{v=bool(v);if(typeof v!=='boolean')throw new Erro(`Aqui preciso de verdadeiro ou falso, mas o valor é ${fmt(v)}.`,e.l);return v},N=v=>{if(typeof v==='boolean')return+v;if(typeof v!=='number')throw new Erro(`Aqui preciso de um número, mas o valor é ${fmt(v)}.`,e.l);return v};
-switch(e.k){case'val':return e.v;case'nao':return!B(this.ev(e.a));case'neg':return-N(this.ev(e.a));
+switch(e.k){case'val':return e.v;case'ms':return Math.round((this.t-(this.t0||0))*1000)/e.u;case'nao':return!B(this.ev(e.a));case'neg':return-N(this.ev(e.a));
 case'var':if(SENS.includes(e.n))return this.sensor(e.n);if(ATU.includes(e.n))return this[e.n];if(!Object.hasOwn(this.vars,e.n))throw new Erro(`"${e.n}" não tem valor.`+near(e.n,[...SENS,...ATU,...Object.keys(this.vars),...KW]),e.l);return this.vars[e.n]}
 const a=this.ev(e.a);if(e.o==='e')return B(a)&&B(this.ev(e.b));if(e.o==='ou')return B(a)||B(this.ev(e.b));const b=this.ev(e.b);
 switch(e.o){case'==':case'=':return same(a,b);case'<>':return!same(a,b);case'+':return N(a)+N(b);case'-':return N(a)-N(b);case'*':return N(a)*N(b);case'/':if(N(b)===0)throw new Erro('Divisão por zero.',e.l);return N(a)/b;case'<':return N(a)<N(b);case'>':return N(a)>N(b);case'<=':return N(a)<=N(b);default:return N(a)>=N(b)}}
@@ -234,24 +253,27 @@ else if(s.k==='enq')for(;;){const v=this.cond(s);at(`A condição é ${v?'verdad
 else if(s.k==='act'){for(const a of s.xs)this.set(a,s.on);at(s.xs[0]==='m'?`Agitador ${s.on?'ligado':'desligado'}.`:`${s.xs.map(x=>x.toUpperCase()).join(', ')}: ${s.on?'abrir':'fechar'}.`);yield}
 else if(s.k==='esp'){const n=this.ev(s.x);if(typeof n!=='number'||n<0)throw new Erro('"esperar" precisa de um número de segundos.',s.l);for(let j=0,m=Math.max(1,Math.round(n/DT));j<m;j++){at(`Esperando ${fmt(n)} s.`);yield}}
 else if(s.k==='esc'){this.out.push(s.xs.map(x=>fmt(this.ev(x))).join(''));if(this.out.length>50)this.out.shift();at('Escreveu uma mensagem.');yield}
-else{let v=this.ev(s.x);if(ATU.includes(s.n)){v=bool(v);if(typeof v!=='boolean')throw new Erro(`${s.n.toUpperCase()} só aceita 1 ou 0.`,s.l);this.set(s.n,v)}else this.vars[s.n]=v;at(`${s.n} agora vale ${fmt(v)}.`);yield}}}
+else{let v=this.ev(s.x);if(ATU.includes(s.n)){v=bool(v);if(typeof v!=='boolean')throw new Erro(`${s.n.toUpperCase()} só aceita 1 ou 0.`,s.l);this.set(s.n,v)}else this.vars[s.n]=v;at(`${s.n} passou a valer ${fmt(v)}.`);yield}}}
 tick(){if(!this.done&&this.gen.next().done){this.done=true;this.line=0;this.node=null;const on=ATU.filter(a=>this[a]).map(a=>a.toUpperCase());this.msg='O programa terminou e não lê mais os sensores. '+(on.length?`Continua acionado: ${on.join(', ')}.`:'Tudo ficou desligado e fechado.')}
-this.t+=DT;const V0=this.L;
+this.t+=DT;const V0=this.L;for(const[a,b]of this.emgs){if(Math.abs(this.t-a)<DT/2)this.emergencia=true;if(Math.abs(this.t-b)<DT/2)this.emergencia=false}
+this.emgHa=this.emergencia?(this.emgHa||0)+DT:0;const lig=this.emergencia?['va','vb','ve','m'].filter(a=>this[a]):[];this.emgT=lig.length?this.emgT+DT:0;if(this.emgT>3)this.falha('emg',`Emergência acionada com ${lig.map(a=>a.toUpperCase()).join(' e ')} ainda em ação.`);
+if(this.emgCheio&&this.L>=970&&this.T>=50){this.emgs=[[this.t+3,this.t+3+this.emgCheio]];this.emgCheio=0}
 if(this.va){const q=QA*DT;this.T=(this.T*this.L+this.amb*q)/(this.L+q);this.L+=q;this.A+=q}
-if(this.vb){const q=this.qb*DT;if(V0<485&&!this.rel)this.falha('ordem','O reagente B entrou antes de A chegar à metade do tanque.');this.T=(this.T*this.L+this.amb*q)/(this.L+q)+q*300/Math.max(200,this.L+q);this.L+=q;this.B+=q;this.bat+=q;if(this.bat>120)this.falha('bat','Uma batelada de B passou de 100 L.');
+if(this.vb){const q=this.qb*DT;if(V0<485&&!this.rel)this.falha('ordem','O reagente B entrou antes de A chegar à metade do tanque.');this.T=(this.T*this.L+this.amb*q)/(this.L+q)+q*300/Math.max(200,this.L+q);this.L+=q;this.B+=q;this.bat+=q;if(this.bat>(this.emergencia?150:120))this.falha('bat','Uma batelada de B passou de 100 L.');
 if(!this.m){this.sA+=DT;if(this.sA>1)this.falha('agit','O reagente B entrou com o agitador desligado.')}}
 if(this.ve){if((this.va||this.vb)&&this.L>1)this.falha('junto','Havia uma entrada e a saída abertas ao mesmo tempo.');const q=Math.min(this.L,QE*DT),f=this.L?1-q/this.L:0;this.L-=q;this.A*=f;this.B*=f}
 if(this.L>MAX){this.falha('trans','O tanque transbordou.');const f=MAX/this.L;this.A*=f;this.B*=f;this.L=MAX}
 this.T+=(this.amb-this.T)*this.k*(this.m?1:.2)*DT;
 if(this.m&&this.L<20){this.seco+=DT;if(this.seco>3)this.falha('seco','O agitador ficou ligado com o tanque vazio.')}else this.seco=0;
-if(!this.m&&this.L>=970&&this.T>=50&&!this.ve){this.par+=DT;if(this.par>2)this.falha('agit','O agitador parou com a mistura ainda quente.')}else this.par=0;
-if(this.L<.5){this.L=0;this.T=this.amb;this.A=this.B=0;if(this.rel){if(this.rel.ok)this.lotes++;this.rel=null;this.nb=0;this.sA=0}}}}
+if(!this.m&&!this.emergencia&&this.L>=970&&this.T>=50&&!this.ve){this.par+=DT;if(this.par>2)this.falha('agit','O agitador parou com a mistura ainda quente.')}else this.par=0;
+if(this.L<.5){this.L=0;this.meio=false;this.T=this.amb;this.A=this.B=0;if(this.rel){if(this.rel.ok)this.lotes++;this.rel=null;this.nb=0;this.sA=0}}}}
 const F=(s,ks)=>ks.map(k=>s.falhas[k]).find(Boolean)||'',PROC=['ordem','prop','trans','saida','junto'],REAC=['quente','bat','agit','seco'],pr=(s,n)=>s.lotes<n?`${s.lotes===0?'Nenhum lote ficou pronto':'Só '+s.lotes+' lote ficou pronto'} no tempo do teste.`:'';
 const TESTS=[
 {n:'Receita certa',d:'Complete um lote: 500 L de A, o restante de B e saída só com o tanque cheio e abaixo de 50 °C.',o:{},T:500,f:s=>F(s,PROC)||pr(s,1)},
 {n:'Bateladas seguras',d:'Adicione B de 100 em 100 L, com o agitador ligado. Só abra VB abaixo de 100 °C.',o:{},T:500,f:s=>F(s,REAC)||pr(s,1)},
 {n:'Dia quente',d:'O ambiente está a 35 °C, B entra mais devagar e a mistura demora a esfriar. Use os sensores, não tempos fixos.',o:{amb:35,T:35,qb:7,k:.015},T:900,f:s=>F(s,[...PROC,...REAC])||pr(s,1)},
-{n:'Produção contínua',d:'Produza dois lotes seguidos sem nenhuma falha.',o:{},T:900,f:s=>F(s,[...PROC,...REAC])||pr(s,2)}];
+{n:'Produção contínua',d:'Produza dois lotes seguidos sem nenhuma falha.',o:{},T:900,f:s=>F(s,[...PROC,...REAC])||pr(s,2)},
+{n:'Extra: emergência',d:'O botão é acionado no enchimento e no resfriamento. Feche as válvulas e desligue M em até 3 segundos. Ao soltar, continue o mesmo lote.',o:{emgs:[[10,18]],emgCheio:10},T:600,f:s=>F(s,['emg',...PROC,...REAC])||pr(s,1)}];
 function check(p,c){const s=new Sim(c.o);s.load(p);try{while(s.t<c.T)s.tick()}catch(e){if(!(e instanceof Erro))throw e;return(e.node!=null?'Erro em um bloco: ':`Erro na linha ${e.line}: `)+e.message}return c.f(s)}
 //FIM
 </script>
@@ -275,9 +297,9 @@ const $=i=>document.getElementById(i),ed=$('code'),EX=[`inicio
     abrir VE
 fim`,`inicio
     abrir VA
-    nivel_agora = le SN
-    enquanto (nivel_agora < 500) faca
-        nivel_agora = le SN
+    nivel = le SN
+    enquanto (nivel < 500) faca
+        nivel = le SN
     fimenquanto
     fechar VA
     ligar M
@@ -302,7 +324,7 @@ fim`];
 const col=a=>{let y=0;const n=[],e=[];a.forEach(([t,s=''],i)=>{y+=i?t==='dec'||a[i-1][0]==='dec'?100:80:40;n.push({id:i+1,t,x:200,y,s});if(i<a.length-1)e.push({f:i+1,p:'a',t:i+2});if(t==='dec')e.push({f:i+1,p:'b',t:i+1})});return{n,e}};
 const FEX=[col([['ini'],['acao','abrir VA'],['dec','SN >= 500'],['acao','fechar VA'],['acao','ligar M'],['acao','abrir VB'],['dec','SN >= 1000'],['acao','fechar VB'],['dec','ST < 50'],['acao','desligar M'],['acao','abrir VE'],['fim']]),
 col([['ini'],['acao','abrir VA'],['dec','SN >= 500'],['acao','fechar VA'],['acao','ligar M'],['fim']])];
-const PAL=[['inicio / fim','inicio\n    |\nfim'],...['abrir VA','fechar VA','abrir VB','fechar VB','abrir VE','fechar VE','ligar M','desligar M','le SN','le ST'].map(x=>[x,x]),['se','se (|) faca\n    \nfimse'],['se / senao','se (|) faca\n    \nsenao\n    \nfimse'],['enquanto','enquanto (|) faca\n    \nfimenquanto'],['se { }','se (|) {\n    \n}'],['se / senao { }','se (|) {\n    \n} senao {\n    \n}'],['enquanto { }','enquanto (|) {\n    \n}']];
+const PAL=[['inicio / fim','inicio\n    |\nfim'],...['abrir VA','fechar VA','abrir VB','fechar VB','abrir VE','fechar VE','ligar M','desligar M','le SN','le ST','emergencia'].map(x=>[x,x]),['se','se (|) faca\n    \nfimse'],['se / senao','se (|) faca\n    \nsenao\n    \nfimse'],['enquanto','enquanto (|) faca\n    \nfimenquanto'],['se { }','se (|) {\n    \n}'],['se / senao { }','se (|) {\n    \n} senao {\n    \n}'],['enquanto { }','enquanto (|) {\n    \n}']];
 $('pal').innerHTML=PAL.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
 $('lst').innerHTML=TESTS.map((t,i)=>`<div><h3>${t.n}</h3><p>${t.d}</p><p class="r" id="r${i}">Ainda não testado</p></div>`).join('');
 let mode='code',fl={n:[],e:[]},sel=null,pend=null,badN=null,hist=[],dragS=null;
@@ -346,7 +368,7 @@ fl.e.map((e,i)=>`<g class="eg${sel&&sel.e===i?' sel':''}" data-e="${i}"><path cl
 fl.n.map(n=>{const b=box(n),w=W(n),h=H(n),ps=n.t==='fim'?[]:n.t==='dec'?['a','b']:['a'];
 return`<g class="nd${sel&&sel.n===n.id?' sel':''}${sim.node===n.id?' on':''}${badN===n.id?' bad':''}" data-n="${n.id}" data-t="${n.t}">${n.t==='dec'?`<path class="b" d="M${n.x} ${b.t}L${b.r} ${n.y}L${n.x} ${b.b}L${b.l} ${n.y}Z"/>`:`<rect class="b" x="${b.l}" y="${b.t}" width="${w}" height="${h}" rx="${n.t==='acao'?3:20}"/>`}<text x="${n.x}" y="${n.y+4.5}">${n.t==='ini'||n.t==='fim'?nome(n):esc(n.s)||'?'}</text></g>`+
 ps.map(p=>{const o=port(n,p);return`<g class="pt${fl.e.some(e=>e.f===n.id&&e.p===p)?' lig':''}${pend&&pend.f===n.id&&pend.p===p?' pend':''}" data-f="${n.id}" data-p="${p}"><circle class="h" cx="${o.x}" cy="${o.y}" r="17"/><circle class="o" cx="${o.x}" cy="${o.y}" r="6"/>${n.t==='dec'?`<text x="${o.right?o.x+20:o.x+22}" y="${o.right?o.y-10:o.y+15}">${p==='a'?'Sim':'Não'}</text>`:''}</g>`}).join('')}).join('')+'<path id="tmp"/>'}
-const CH={acao:['abrir VA','fechar VA','abrir VB','fechar VB','abrir VE','fechar VE','ligar M','desligar M','esperar 1'],dec:['SN >= 500','SN >= 1000','SN == 0','ST < 100','ST < 50']};
+const CH={acao:['abrir VA','fechar VA','abrir VB','fechar VB','abrir VE','fechar VE','ligar M','desligar M','esperar 1'],dec:['SN >= 500','SN >= 1000','SN == 0','ST < 100','ST < 50','emergencia == 1']};
 function insp(){const I=$('insp'),n=sel&&sel.n!=null&&node(sel.n);
 if(pend){I.innerHTML='<p>Agora clique no bloco de destino. Esc cancela.</p>';return}
 if(sel&&sel.e!=null){I.innerHTML='<p>Seta selecionada.</p><div class="row"><button data-a="del">Excluir seta</button></div>';return}
@@ -395,6 +417,7 @@ for(const v of VALV){$(v).setAttribute('class','vl'+(sim[v]?' ab':''));$(v).quer
 document.querySelector('#ve .jt').style.display=sim.ve&&sim.L>0?'block':'none';
 $('svg').setAttribute('class',[sim.m&&'go',!playing&&'paused'].filter(Boolean).join(' '));$('mt').textContent=sim.m?'ligado':'desligado';
 $('pst').setAttribute('class','p'+(sim.T>=100?' hot':''));$('pst').lastElementChild.textContent='ST = '+Math.round(sim.T)+' °C';$('psn').lastElementChild.textContent='SN = '+sim.sensor('sn')+' L';
+$('emg').setAttribute('aria-pressed',sim.emergencia);$('emg').textContent=sim.emergencia?'Soltar a emergência':'Emergência';$('pemg').setAttribute('class','p'+(sim.emergencia?' hot':''));$('pemg').lastElementChild.textContent='emergencia = '+(sim.emergencia?1:0);
 const fs_=Object.values(sim.falhas);$('nt').textContent=Math.round(sim.t)+' s';$('nl').textContent=sim.lotes;$('nb').textContent=sim.nb;$('nf').textContent=fs_.length;$('bf').className=fs_.length?'bad':'';
 const ft=fs_.slice(-2).join(' ');if($('flt').textContent!==ft)$('flt').textContent=ft;
 $('ln').value=sim.L;$('lt').value=sim.T;$('o1').textContent=sim.sensor('sn')+' L';$('o2').textContent=Math.round(sim.T)+' °C';$('o3').textContent=sim.amb+' °C';$('o4').textContent=sim.qb+' L/s';
@@ -403,7 +426,7 @@ const o=sim.out.join('\n');if($('out').textContent!==o){$('out').textContent=o;$
 $('run').textContent=playing?'Pausar':prog&&sim.t>0?'Continuar':'Executar';mark();lit()}
 function fail(e){if(!(e instanceof Erro))throw e;playing=false;prog=null;ATU.forEach(a=>sim[a]=false);if(mode==='flow'){badN=e.node??null;sim.node=null;const n=badN!=null&&node(badN);say((n?nome(n)+': ':'')+e.message,true)}else{err=e.line;say(`Linha ${e.line}: ${e.message}`,true)}draw()}
 const build=()=>mode==='flow'?compile(fl):parse(ed.value);
-function ready(){if(prog)return true;err=0;badN=null;try{const p=build();prog=p;sim.load(p);return true}catch(e){fail(e);return false}}
+function ready(){if(prog)return true;err=0;badN=null;try{const p=build();prog=p;sim.load(p);sim.t0=sim.t;return true}catch(e){fail(e);return false}}
 function tick(){try{sim.tick();say(sim.line?`Linha ${sim.line}: ${sim.msg}`:sim.msg);return true}catch(e){fail(e);return false}}
 function loop(t){if(!playing)return;acc+=Math.min(.25,(t-lt)/1000)*+$('speed').value;lt=t;while(acc>=1&&playing){acc--;if(!tick())return}draw();requestAnimationFrame(loop)}
 $('run').onclick=()=>{if(playing){playing=false;draw();return}if(!ready())return;playing=true;acc=1;lt=performance.now();requestAnimationFrame(loop);draw()};
@@ -434,14 +457,31 @@ $('ex').innerHTML='<option value="">Exemplos…</option><option value="0">Com um
 $('mc').onclick=()=>{if(mode!=='code'){setMode('code');reset();say('Monte sua lógica e clique em Executar.')}};$('mf').onclick=()=>{if(mode!=='flow'){setMode('flow');reset();say('Monte sua lógica e clique em Executar.')}};
 for(const[i,k]of[['lt','T'],['amb','amb'],['qb','qb']])$(i).oninput=e=>{sim[k]=+e.target.value;if(k==='amb'&&!sim.L)sim.T=sim.amb;draw()};
 $('ln').oninput=e=>{sim.L=+e.target.value;sim.A=Math.min(MEIO,sim.L);sim.B=sim.L-sim.A;sim.rel=null;draw()};
+$('emg').onclick=()=>{sim.emergencia=!sim.emergencia;draw()};
 $('test').onclick=()=>{let p;err=0;badN=null;try{p=build()}catch(e){fail(e);TESTS.forEach((_,i)=>{$('r'+i).textContent=(mode==='flow'?'Corrija o fluxograma antes de testar: ':`Corrija a linha ${e.line} antes de testar: `)+e.message;$('r'+i).className='r'});return}
 TESTS.forEach((t,i)=>{const m=check(p,t);$('r'+i).textContent=m?'Falhou. '+m:'Passou';$('r'+i).className='r'+(m?'':' pass')})};
 function escopo(){$('ed').classList.toggle('off',!$('esc').checked)}
 $('esc').onchange=()=>{escopo();try{localStorage.setItem('lab-escopos',$('esc').checked?1:0)}catch{}};
+const LAB='misturador',NOMES={tanque:'Simulador do tanque',misturador:'Misturador químico',separador:'Separador de peças',semaforo:'Semáforo',estufa:'Estufa de secagem',lotes:'Lotes de caixas',labirinto:'Robô no labirinto',portao:'Portão automático',elevador:'Elevador'};
+const painel=q=>{for(const[b,p]of[['ben','enun'],['bsv','salvar']]){const on=p===q&&$(p).hidden;$(p).hidden=!on;$(b).setAttribute('aria-expanded',on)}};
+$('ben').onclick=()=>painel('enun');$('bsv').onclick=()=>{painel('salvar');if(!$('salvar').hidden)$('nome').focus()};
+let baixar=null;try{window.claude?.use?.('downloads').then(x=>baixar=x,()=>{})}catch{}
+$('salvar').onsubmit=async e=>{e.preventDefault();if(!ed.value.trim()&&!fl.n.length){say('Ainda não há nada para salvar.');return}
+const nome=$('nome').value.trim(),txt=JSON.stringify({laboratorio:'Laboratório de Algoritmos UniSENAI',problema:LAB,versao:1,aluno:nome,salvo_em:new Date().toLocaleString('pt-BR'),aba:mode==='flow'?'fluxograma':'pseudocodigo',...(typeof nivel==='undefined'?{}:{nivel}),pseudocodigo:ed.value.split('\n'),fluxograma:fl},null,1);
+const limpo=nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,''),filename=LAB+(limpo?'_'+limpo:'')+'.json',data=new Blob([txt],{type:'application/json'});
+try{if(baixar)await baixar.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}painel(null);say(`Arquivo ${filename} gerado. Confira na pasta de downloads.`)}catch{say('O arquivo não foi salvo. Tente de novo.',true)}};
+function lerArquivo(txt){let o;try{o=JSON.parse(txt)}catch{throw new Erro('Este arquivo não foi salvo pelo laboratório.',0)}
+if(!o||!NOMES[o.problema]||!Array.isArray(o.pseudocodigo))throw new Erro('Este arquivo não foi salvo pelo laboratório.',0);if(o.problema!==LAB)throw new Erro(`Este arquivo é de outro problema: ${NOMES[o.problema]}.`,0);
+const g=o.fluxograma||{},ids=new Set(),n=[],e=[],num=(v,a)=>Number.isFinite(v)?Math.min(5000,Math.max(0,v)):a;
+for(const q of(Array.isArray(g.n)?g.n:[]).slice(0,300)){if(!q||!Number.isInteger(q.id)||ids.has(q.id)||!['ini','fim','acao','dec'].includes(q.t))continue;ids.add(q.id);n.push({id:q.id,t:q.t,x:num(q.x,200),y:num(q.y,100),s:String(q.s??'').slice(0,200),sw:q.sw?1:0})}
+const tipo=new Map(n.map(q=>[q.id,q.t]));for(const q of(Array.isArray(g.e)?g.e:[]).slice(0,600))if(q&&ids.has(q.f)&&ids.has(q.t)&&tipo.get(q.f)!=='fim'&&tipo.get(q.t)!=='ini'&&(q.p==='a'||q.p==='b'&&tipo.get(q.f)==='dec')&&!e.some(x=>x.f===q.f&&x.p===q.p))e.push({f:q.f,p:q.p,t:q.t});
+return{code:o.pseudocodigo.map(String).join('\n').slice(0,50000),fl:{n,e},mode:o.aba==='fluxograma'?'flow':'code',nivel:o.nivel,aluno:String(o.aluno||'').slice(0,60),em:String(o.salvo_em||'').slice(0,40)}}
+$('bop').onclick=()=>$('arqin').click();
+$('arqin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>1e6)throw new Erro('Este arquivo é grande demais para ser do laboratório.',0);const o=lerArquivo(await f.text());if(fl.n.length)keep();fl=o.fl;ed.value=o.code;paint();setMode(o.mode);if(typeof setNivel==='function'&&[1,2,3].includes(o.nivel))setNivel(o.nivel);reset();$('nome').value=o.aluno;say(`Arquivo aberto${o.aluno?' de '+o.aluno:''}${o.em?', salvo em '+o.em:''}.`)}catch(x){if(!(x instanceof Erro))throw x;say(x.message,true)}};
 function start(d){d=d||{};let on=d.esc;if(on==null)try{on=localStorage.getItem('lab-escopos')!=='0'}catch{on=true}$('esc').checked=on;escopo();try{localStorage.removeItem('mist-codigo')}catch{}
 if(d.code==null)try{Object.assign(d,JSON.parse(sessionStorage.getItem('misturador'))||{})}catch{}
 ed.value=d.code||'';if(d.fl&&Array.isArray(d.fl.n)&&Array.isArray(d.fl.e))fl=d.fl;if(d.sp)$('speed').value=d.sp;if(d.amb!=null){$('amb').value=d.amb;$('qb').value=d.qb}
-sim=new Sim({amb:+$('amb').value,T:+$('amb').value,qb:+$('qb').value});paint();setMode(d.mode==='flow'?'flow':'code');say('Monte sua lógica e clique em Executar.')}
+sim=new Sim({amb:+$('amb').value,T:+$('amb').value,qb:+$('qb').value});paint();setMode(d.mode==='flow'?'flow':'code');say('Leia o enunciado, monte sua lógica e clique em Executar.')}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),esc:$('esc').checked,sp:$('speed').value,amb:sim.amb,qb:sim.qb}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
