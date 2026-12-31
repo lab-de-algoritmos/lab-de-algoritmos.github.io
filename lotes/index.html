@@ -428,7 +428,7 @@ $('test').onclick=()=>{let p;err=0;badN=null;try{p=build()}catch(e){fail(e);TEST
 TESTS.forEach((t,i)=>{const m=check(p,t);$('r'+i).textContent=m?'Falhou. '+m:'Passou';$('r'+i).className='r'+(m?'':' pass')})};
 function escopo(){$('ed').classList.toggle('off',!$('esc').checked)}
 $('esc').onchange=()=>{escopo();try{localStorage.setItem('lab-escopos',$('esc').checked?1:0)}catch{}};
-const LAB='lotes',NOMES={tanque:'Simulador do tanque',misturador:'Misturador químico',separador:'Separador de peças',semaforo:'Semáforo',estufa:'Estufa de secagem',lotes:'Lotes de caixas',labirinto:'Robô no labirinto',portao:'Portão automático',elevador:'Elevador'};
+const LAB='lotes',NOMES={tanque:'Simulador do tanque',misturador:'Misturador químico',separador:'Separador de peças',semaforo:'Semáforo',estufa:'Estufa de secagem',lotes:'Lotes de caixas',labirinto:'Robô no labirinto',portao:'Portão automático',elevador:'Elevador',barril:'Robô e barril',seguidor:'Seguidor de linha'};
 const painel=q=>{for(const[b,p]of[['ben','enun'],['bsv','salvar']]){const on=p===q&&$(p).hidden;$(p).hidden=!on;$(b).setAttribute('aria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');$('bsv').onclick=()=>{painel('salvar');if(!$('salvar').hidden)$('nome').focus()};
 let baixar=null;try{window.claude?.use?.('downloads').then(x=>baixar=x,()=>{})}catch{}

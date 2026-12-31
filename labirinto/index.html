@@ -241,7 +241,7 @@ cond(s){const v=bool(this.ev(s.c));if(typeof v!=='boolean')throw new Erro('A con
 *run(list){for(const s of list){const at=m=>{this.line=s.l;this.msg=m};
 if(s.k==='se'){const v=this.cond(s);at(`A condição é ${v?'verdadeira':'falsa'}: ${v?'entra no bloco':s.b.length?'vai para o "senao"':'segue adiante'}.`);yield;yield*this.run(v?s.a:s.b)}
 else if(s.k==='enq')for(;;){const v=this.cond(s);at(`A condição é ${v?'verdadeira':'falsa'}: ${v?'repete o bloco':'sai da repetição'}.`);yield;if(!v)break;yield*this.run(s.a)}
-else if(s.k==='cmd'){const n=this.faz(s.c);for(let j=0;j<n;j++){at(MSG[s.c]);yield}}
+else if(s.k==='cmd'){const x=s.x&&this.ev(s.x),n=this.faz(s.c,x,s.l);for(let j=0;j<n;j++){at(s.x?MSG[s.c]+fmt(x)+'.':MSG[s.c]);yield}}
 else if(s.k==='esp'){const n=this.ev(s.x);if(typeof n!=='number'||n<0)throw new Erro('"esperar" precisa de um número de segundos.',s.l);for(let j=0,m=Math.max(1,Math.round(n/DT));j<m;j++){at(`Esperando ${fmt(n)} s.`);yield}}
 else if(s.k==='esc'){this.out.push(s.xs.map(x=>fmt(this.ev(x))).join(''));if(this.out.length>50)this.out.shift();at('Escreveu uma mensagem.');yield}
 else{let v=this.ev(s.x);if(ATU.includes(s.n)){v=bool(v);if(typeof v!=='boolean')throw new Erro(`${nl(s.n)} só aceita 1 ou 0.`,s.l);this.set(s.n,v)}else this.vars[s.n]=v;at(`${s.n} passou a valer ${fmt(v)}.`);yield}}}
@@ -423,7 +423,7 @@ $('test').onclick=()=>{let p;err=0;badN=null;try{p=build()}catch(e){fail(e);TEST
 TESTS.forEach((t,i)=>{const m=check(p,t);$('r'+i).textContent=m?'Falhou. '+m:'Passou';$('r'+i).className='r'+(m?'':' pass')})};
 function escopo(){$('ed').classList.toggle('off',!$('esc').checked)}
 $('esc').onchange=()=>{escopo();try{localStorage.setItem('lab-escopos',$('esc').checked?1:0)}catch{}};
-const LAB='labirinto',NOMES={tanque:'Simulador do tanque',misturador:'Misturador químico',separador:'Separador de peças',semaforo:'Semáforo',estufa:'Estufa de secagem',lotes:'Lotes de caixas',labirinto:'Robô no labirinto',portao:'Portão automático',elevador:'Elevador'};
+const LAB='labirinto',NOMES={tanque:'Simulador do tanque',misturador:'Misturador químico',separador:'Separador de peças',semaforo:'Semáforo',estufa:'Estufa de secagem',lotes:'Lotes de caixas',labirinto:'Robô no labirinto',portao:'Portão automático',elevador:'Elevador',barril:'Robô e barril',seguidor:'Seguidor de linha'};
 const painel=q=>{for(const[b,p]of[['ben','enun'],['bsv','salvar']]){const on=p===q&&$(p).hidden;$(p).hidden=!on;$(b).setAttribute('aria-expanded',on)}};
 $('ben').onclick=()=>painel('enun');$('bsv').onclick=()=>{painel('salvar');if(!$('salvar').hidden)$('nome').focus()};
 let baixar=null;try{window.claude?.use?.('downloads').then(x=>baixar=x,()=>{})}catch{}
