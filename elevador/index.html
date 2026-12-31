@@ -65,17 +65,17 @@ textarea{border:0;background:none;color:transparent;caret-color:var(--ink);resiz
 <div class="row" id="arq"><button id="ben" aria-expanded="false" aria-controls="enun">Enunciado</button><button id="bsv" aria-expanded="false" aria-controls="salvar">Salvar</button><button id="bop">Abrir</button><select id="ex" aria-label="Carregar exemplo"><option value="">Exemplos…</option></select></div>
 <div id="enun" class="pn" hidden><h3>Situação</h3><p>Um prédio comercial de três andares tem um elevador antigo. O quadro de comando esquece chamados: se alguém aperta o botão com a cabine em movimento, nada acontece. As pessoas ficam apertando várias vezes, e muita gente desiste e vai pela escada.</p><p>A administração decidiu manter a parte mecânica e trocar só o controle. O programa novo é responsabilidade do seu grupo.</p>
 <h3>O problema</h3><p><b>Como atender todos os chamados com segurança e sem viagens inúteis?</b></p>
-<h3>As três etapas</h3><ul><li><b>Nível 1, um chamado:</b> ir ao andar pedido, abrir a porta por 3 segundos e fechar.</li><li><b>Nível 2, memória:</b> atender também os chamados feitos com a cabine ocupada.</li><li><b>Nível 3, melhor ordem:</b> atender quem está no caminho e terminar um sentido antes de inverter.</li></ul>
-<h3>O que se sabe</h3><ul><li><code>andar</code> informa 1, 2 ou 3 quando a cabine está em um andar e 0 entre dois andares. Ela leva pouco mais de 3 segundos de um andar ao outro.</li><li><code>chamada1</code>, <code>chamada2</code> e <code>chamada3</code> enviam 1 enquanto o botão está apertado, por menos de 1 segundo.</li><li>A porta leva 1 segundo para abrir ou fechar. <code>porta_fechada</code> envia 1 só no fim do movimento.</li></ul>
-<h3>O que a solução precisa garantir</h3><ul><li>A cabine nunca anda com a porta aberta.</li><li>A porta só abre com a cabine parada em um andar.</li><li>A partir do nível 2, nenhum chamado é esquecido.</li></ul>
-<h3>Discutam antes de programar</h3><ul><li>Onde o programa guarda um pedido que ainda não pode atender? Quando ele deve ser apagado?</li><li>O que o programa precisa continuar fazendo enquanto a cabine anda?</li><li>Com a cabine subindo e chamados acima e abaixo, quem é atendido primeiro? Por quê?</li></ul>
+<h3>As três etapas</h3><ul><li><b>Nível 1, um chamado:</b> ir ao andar pedido, abrir a porta por 3 segundos e fechar.</li><li><b>Nível 2, memória:</b> cada pessoa entra e escolhe para onde quer ir. Leve todas ao destino, inclusive quem chama com a cabine ocupada.</li><li><b>Nível 3, melhor ordem:</b> atender quem está no caminho e terminar um sentido antes de inverter.</li></ul>
+<h3>O que se sabe</h3><ul><li><code>andar</code> informa 1, 2 ou 3 quando a cabine está em um andar e 0 entre dois andares. Ela leva cerca de 2 segundos de um andar ao outro.</li><li><code>chamada1</code>, <code>chamada2</code> e <code>chamada3</code> enviam 1 enquanto alguém aperta o botão daquele andar, no corredor ou dentro da cabine, por menos de 1 segundo.</li><li>O destino só é conhecido depois que a pessoa entra e aperta o botão, com a porta ainda aberta.</li><li>A porta leva meio segundo para abrir ou fechar. <code>porta_fechada</code> envia 1 só no fim do movimento.</li></ul>
+<h3>O que a solução precisa garantir</h3><ul><li>A cabine nunca anda com a porta aberta.</li><li>A porta só abre com a cabine parada em um andar.</li><li>A partir do nível 2, ninguém fica esperando no andar nem preso na cabine.</li></ul>
+<h3>Discutam antes de programar</h3><ul><li>Onde o programa guarda um pedido que ainda não pode atender? Quando ele deve ser apagado?</li><li>O que o programa precisa continuar fazendo enquanto a cabine anda ou a porta está aberta?</li><li>Com a cabine subindo e chamados acima e abaixo, quem é atendido primeiro? Por quê?</li></ul>
 <h3>Entrega</h3><p>O arquivo salvo aqui, com o fluxograma e o pseudocódigo, e uma explicação curta das decisões do grupo.</p>
 <h3>Depois de testar</h3><p>Alguém pode esperar para sempre com a regra que vocês criaram? E se o prédio tivesse dez andares, o que mudaria no programa?</p></div>
 <form id="salvar" class="pn" hidden><label for="nome">Seu nome</label><div class="row"><input id="nome" autocomplete="off" maxlength="60"><button class="main">Baixar arquivo</button></div><p>O arquivo guarda o pseudocódigo, o fluxograma, seu nome e a data. Use o botão Abrir para continuar depois.</p></form>
 <input type="file" id="arqin" accept=".json,application/json" hidden aria-label="Abrir arquivo salvo">
 <div id="tabs" role="group" aria-label="Forma de programar"><button id="mc" aria-pressed="true">Pseudocódigo</button><button id="mf" aria-pressed="false">Fluxograma</button></div>
 <div class="row"><button class="main" id="run">Executar</button><button id="step">Passo</button><button id="reset">Reiniciar</button><button id="clear">Limpar</button>
-<select id="speed" aria-label="Velocidade"><option value="10">Devagar</option><option value="100" selected>Normal</option><option value="400">Rápido</option></select><label id="esl"><input type="checkbox" id="esc" checked>Mostrar barras</label></div>
+<select id="speed" aria-label="Velocidade"><option value="80">Devagar</option><option value="200" selected>Normal</option><option value="800">Rápido</option></select><label id="esl"><input type="checkbox" id="esc" checked>Mostrar barras</label></div>
 <div id="ed"><div id="gut" aria-hidden="true"><div id="num"></div><div id="bars"></div></div><div id="in"><div id="mark"></div><pre id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Pseudocódigo" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="Escreva seu programa aqui"></textarea></div></div>
 <div id="fx" hidden><div class="row" id="fpal"><button data-t="ini">Início</button><button data-t="acao">Ação</button><button data-t="dec">Decisão</button><button data-t="fim">Fim</button><button id="undo">Desfazer</button></div>
 <div id="cv"><svg id="fs" tabindex="0" role="application" aria-label="Fluxograma"></svg><p id="vazio">Arraste os blocos para cá. Depois puxe uma seta da bolinha de saída até o próximo bloco.</p></div>
@@ -106,13 +106,13 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:light-dark(#6a4b1
 <rect x="40" y="0" width="330" height="302" fill="light-dark(#fbf8f2,#55493b)"/><rect x="0" y="302" width="600" height="28" fill="light-dark(#9c917f,#211d18)"/>
 <rect x="210" y="0" width="120" height="302" fill="light-dark(#4a443b,#14110d)"/>
 <path d="M40 102H210M40 202H210M330 102H370M330 202H370" stroke="var(--sceneink)" stroke-width="6"/><path d="M40 0V304M370 0V304" stroke="var(--sceneink)" stroke-width="6"/>
-<text class="big" x="62" y="240" text-anchor="middle">1</text><rect x="180" y="238" width="20" height="28" rx="4" fill="#241f18"/><circle id="l1" class="lp" cx="190" cy="252" r="6"/><g id="q1"><circle cx="150" cy="256" r="10" fill="#f2b134" stroke="#241f18" stroke-width="3"/><path d="M136 300V278Q136 268 150 268Q164 268 164 278V300Z" fill="#3d7edb" stroke="#241f18" stroke-width="3"/></g><text class="big" x="62" y="140" text-anchor="middle">2</text><rect x="180" y="138" width="20" height="28" rx="4" fill="#241f18"/><circle id="l2" class="lp" cx="190" cy="152" r="6"/><g id="q2"><circle cx="150" cy="156" r="10" fill="#f2b134" stroke="#241f18" stroke-width="3"/><path d="M136 200V178Q136 168 150 168Q164 168 164 178V200Z" fill="#3d7edb" stroke="#241f18" stroke-width="3"/></g><text class="big" x="62" y="40" text-anchor="middle">3</text><rect x="180" y="38" width="20" height="28" rx="4" fill="#241f18"/><circle id="l3" class="lp" cx="190" cy="52" r="6"/><g id="q3"><circle cx="150" cy="56" r="10" fill="#f2b134" stroke="#241f18" stroke-width="3"/><path d="M136 100V78Q136 68 150 68Q164 68 164 78V100Z" fill="#3d7edb" stroke="#241f18" stroke-width="3"/></g>
-<path id="cabo" d="M270 0V10" stroke="#c9bfae" stroke-width="4"/><g id="cab"><rect x="216" y="-86" width="108" height="86" rx="3" fill="light-dark(#ffe9b8,#c49a4b)" stroke="#c9bfae" stroke-width="4"/><rect id="pe" x="218" y="-84" width="52" height="82" fill="light-dark(#8fa3b0,#5f7482)" stroke="#241f18" stroke-width="2"/><rect id="pd" x="270" y="-84" width="52" height="82" fill="light-dark(#8fa3b0,#5f7482)" stroke="#241f18" stroke-width="2"/></g>
+<text class="big" x="62" y="240" text-anchor="middle">1</text><rect x="180" y="238" width="20" height="28" rx="4" fill="#241f18"/><circle id="l1" class="lp" cx="190" cy="252" r="6"/><text class="big" x="62" y="140" text-anchor="middle">2</text><rect x="180" y="138" width="20" height="28" rx="4" fill="#241f18"/><circle id="l2" class="lp" cx="190" cy="152" r="6"/><text class="big" x="62" y="40" text-anchor="middle">3</text><rect x="180" y="38" width="20" height="28" rx="4" fill="#241f18"/><circle id="l3" class="lp" cx="190" cy="52" r="6"/><g id="gente"></g>
+<path id="cabo" d="M270 0V10" stroke="#c9bfae" stroke-width="4"/><g id="cab"><rect x="216" y="-86" width="108" height="86" rx="3" fill="light-dark(#ffe9b8,#c49a4b)" stroke="#c9bfae" stroke-width="4"/><g id="dentro"></g><rect id="pe" x="218" y="-84" width="52" height="82" fill="light-dark(#8fa3b0,#5f7482)" stroke="#241f18" stroke-width="2"/><rect id="pd" x="270" y="-84" width="52" height="82" fill="light-dark(#8fa3b0,#5f7482)" stroke="#241f18" stroke-width="2"/></g>
 <g id="pandar" class="p"><rect x="392" y="18" width="110" height="26" rx="13"/><circle cx="406" cy="31" r="7"/><text x="419" y="36"></text></g><g id="pporta_fechada" class="p"><rect x="392" y="54" width="178" height="26" rx="13"/><circle cx="406" cy="67" r="7"/><text x="419" y="72"></text></g><g id="pchamada3" class="p"><rect x="392" y="100" width="134" height="26" rx="13"/><circle cx="406" cy="113" r="7"/><text x="419" y="118"></text></g><g id="pchamada2" class="p"><rect x="392" y="136" width="134" height="26" rx="13"/><circle cx="406" cy="149" r="7"/><text x="419" y="154"></text></g><g id="pchamada1" class="p"><rect x="392" y="172" width="134" height="26" rx="13"/><circle cx="406" cy="185" r="7"/><text x="419" y="190"></text></g><text id="mt" class="big" x="392" y="240"></text><text id="od" x="392" y="272"></text>
 </svg>
-<div class="acoes"><button id="k1">Chamar no 1</button><button id="k2">Chamar no 2</button><button id="k3">Chamar no 3</button></div>
+<div class="acoes"><button id="k1">Chamar no 1</button><button id="k2">Chamar no 2</button><button id="k3">Chamar no 3</button><button id="ks">Pessoa aleatória</button></div>
 <svg id="gr" viewBox="0 0 600 150" role="img" aria-label="Andar da cabine nos últimos 60 segundos"></svg>
-<div class="nums"><div id="bx0"><b id="n0"></b><span>tempo simulado</span></div><div id="bx1"><b id="n1"></b><span>chamados atendidos</span></div><div id="bx2"><b id="n2"></b><span>andares percorridos</span></div><div id="bf"><b id="nf"></b><span>falhas</span></div></div>
+<div class="nums"><div id="bx0"><b id="n0"></b><span>tempo simulado</span></div><div id="bx1"><b id="n1"></b><span>pessoas atendidas</span></div><div id="bx2"><b id="n2"></b><span>andares percorridos</span></div><div id="bf"><b id="nf"></b><span>falhas</span></div></div>
 <p id="flt" role="status"></p>
 
 <p id="vars"></p>
@@ -131,10 +131,10 @@ dl{margin:0}dt{font:700 15px/1.5 var(--mono);white-space:pre-wrap}dd{margin:0 0 
 descer
 parar</dt><dd>Aciona o motor da cabine. Ao parar perto de um andar, ela se alinha com o piso.</dd>
 <dt>abrir porta
-fechar porta</dt><dd>A porta leva 1 segundo para se mover.</dd>
+fechar porta</dt><dd>A porta leva meio segundo para se mover.</dd>
 <dt>andar</dt><dd>Vale <code>1</code>, <code>2</code> ou <code>3</code> quando a cabine está em um andar e <code>0</code> entre dois andares.</dd>
 <dt>porta_fechada</dt><dd>Vale <code>1</code> só com a porta totalmente fechada.</dd>
-<dt>chamada1  chamada2  chamada3</dt><dd>Botões de cada andar. Valem <code>1</code> enquanto apertados, por menos de 1 segundo.</dd>
+<dt>chamada1  chamada2  chamada3</dt><dd>Pedido para cada andar. Valem <code>1</code> enquanto alguém aperta aquele número, no corredor ou <b>dentro da cabine</b>, por menos de 1 segundo.</dd>
 <dt>marca = tempo_agora</dt><dd>Guarda o instante atual, em segundos. <code>esperar 3</code> também funciona, mas o programa não lê os botões enquanto espera.</dd></dl>
 <dl><dt>se (…) faca
 senao se (…) faca
@@ -147,11 +147,12 @@ fimenquanto</dt><dd>Repete enquanto a condição for verdadeira. Chaves <code>{ 
 <dl><dt>passos = passos + 1</dt><dd>Guarda e atualiza um valor em uma variável.</dd>
 <dt>escreva("Total: ", passos)</dt><dd>Mostra uma mensagem abaixo do código.</dd>
 <dt>Fluxograma</dt><dd>Arraste um bloco ou clique nele. Puxe a seta da bolinha até o próximo bloco. Para esperar em uma decisão, leve a seta de volta ao próprio bloco.</dd>
-<dt>// comentário</dt><dd>É ignorado. Acentos e maiúsculas são opcionais. Cada comando leva ,02 s simulado.</dd></dl></section>
+<dt>// comentário</dt><dd>É ignorado. Acentos e maiúsculas são opcionais. Cada comando leva ,01 s simulado.</dd></dl></section>
 <script>
 //LOGICA
-const DT=.02;
-const VEL=.3,TOQUE=.8;
+const DT=.01;
+const VEL=.5,TOQUE=.8;
+const sorteio=(a,n,gap)=>{const g=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},o=[];let t=2;for(let i=0;i<n;i++){const d=1+Math.floor(g()*3),p=1+(d+Math.floor(g()*2))%3;o.push([+t.toFixed(1),d,p]);t+=gap*(.3+1.4*g())}return o};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const KW='inicio fim se entao senao fimse enquanto faca fimenquanto subir descer parar abrir fechar porta le esperar escreva millis tempo_agora e ou nao verdadeiro falso'.split(' ');
 const SENS=['andar','porta_fechada','chamada1','chamada2','chamada3'],ATU=[],nl=x=>x;
@@ -220,7 +221,7 @@ const fmt=v=>v===true?'1':v===false?'0':typeof v==='number'?String(+v.toFixed(3)
 const bool=v=>v===1?true:v===0?false:v,same=(a,b)=>typeof a==='string'||typeof b==='string'?a===b:+a===+b;
 const PADRAO=[[30,3],[24,2.4],[36,3.4],[28,2.2],[34,4],[22,2.6],[36,3],[26,3.6],[32,2.2]];
 const MSG={subir:'A cabine sobe.',descer:'A cabine desce.',parar:'A cabine parou.',abrir:'A porta abre.',fechar:'A porta fecha.'};
-class Sim{constructor(o){Object.assign(this,{t:0,nv:1,falhas:{},vars:{},out:[],log:[],line:0,node:null,msg:'',done:true,gen:null,pos:1,mot:0,porta:0,alvo:0,bt:[0,0,0,0],cham:[],pend:[null,null,null,null],ordem:[],espera:0,aberta:null,curso:0,desl:0},o);this.cham=this.cham.slice();this.log=[[0,this.pos-1,0]];}
+class Sim{constructor(o){Object.assign(this,{t:0,nv:1,falhas:{},vars:{},out:[],log:[],line:0,node:null,msg:'',done:true,gen:null,pos:1,mot:0,porta:0,alvo:0,bt:[0,0,0,0],cham:[],pend:[null,null,null,null],gente:[],entregues:0,reg:0,ordem:[],espera:0,aberta:null,curso:0,desl:0},o);this.cham=this.cham.slice();this.log=[[0,this.pos-1,0]];}
 load(p){this.vars={};this.out=[];this.line=0;this.node=null;this.done=false;this.mot=0;this.gen=Array.isArray(p)?this.run(p):this.flow(p)}
 *flow(g){let n=g.m.get(g.ini);try{for(;;){this.node=n.id;if(n.t==='fim'){this.msg='Chegou ao Fim.';yield;return}
 if(n.t==='ini'){this.msg='O programa começou.';yield}else if(n.t==='dec'){const v=this.cond({c:n.c,l:1});this.msg=`A condição é ${v?'verdadeira: segue pelo Sim':'falsa: segue pelo Não'}.`;yield;if(!v){n=g.m.get(n.b);continue}}
@@ -228,8 +229,9 @@ else for(const _ of this.run(n.p)){this.line=0;yield}
 n=g.m.get(n.a)}}catch(e){if(e instanceof Erro)e.node=n.id;throw e}}
 falha(k,m){this.falhas[k]=m}
 sensor(n){if(n==='andar'){const a=Math.round(this.pos);return Math.abs(this.pos-a)<=.1?a:0}return n==='porta_fechada'?this.porta<=0:this.bt[+n[7]]>0}
-chama(n){this.bt[n]=TOQUE;if(this.pend[n]===null)this.pend[n]=this.t}
-faz(c){if(c==='subir')this.mot=1;else if(c==='descer')this.mot=-1;else if(c==='parar')this.mot=0;else if(c==='abrir'){this.alvo=1;if(!this.sensor('andar')||this.mot)this.falha('fora','A porta abriu com a cabine fora de um andar ou em movimento.')}
+aperta(n){this.bt[n]=TOQUE;if(this.pend[n]===null)this.pend[n]=this.t}
+chama(n,para){this.gente.push({de:n,para:para||0,st:0,c:this.t,k:this.gente.length});this.aperta(n)}
+faz(c){if(c==='subir')this.mot=1;else if(c==='descer')this.mot=-1;else if(c==='parar')this.mot=0;else if(c==='abrir'){this.alvo=1;if(Math.abs(this.pos-Math.round(this.pos))>.14||this.mot)this.falha('fora','A porta abriu com a cabine fora de um andar ou em movimento.')}
 else{if(this.alvo&&this.aberta!==null&&this.t-this.aberta<2.3)this.falha('pressa','A porta fechou antes de as pessoas entrarem.');this.alvo=0}return 1}
 ev(e){const B=v=>{v=bool(v);if(typeof v!=='boolean')throw new Erro(`Aqui preciso de verdadeiro ou falso, mas o valor é ${fmt(v)}.`,e.l);return v},N=v=>{if(typeof v==='boolean')return+v;if(typeof v!=='number')throw new Erro(`Aqui preciso de um número, mas o valor é ${fmt(v)}.`,e.l);return v};
 switch(e.k){case'val':return e.v;case'ms':return Math.round((this.t-(this.t0||0))*1000)/e.u;case'nao':return!B(this.ev(e.a));case'neg':return-N(this.ev(e.a));
@@ -246,24 +248,26 @@ else if(s.k==='esc'){this.out.push(s.xs.map(x=>fmt(this.ev(x))).join(''));if(thi
 else{let v=this.ev(s.x);if(ATU.includes(s.n)){v=bool(v);if(typeof v!=='boolean')throw new Erro(`${nl(s.n)} só aceita 1 ou 0.`,s.l);this.set(s.n,v)}else this.vars[s.n]=v;at(`${s.n} passou a valer ${fmt(v)}.`);yield}}}
 tick(){if(!this.done&&this.gen.next().done){this.done=true;this.line=0;this.node=null;this.msg='O programa terminou.'}
 this.t+=DT;
-for(let n=1;n<4;n++)this.bt[n]=Math.max(0,this.bt[n]-DT);while(this.cham.length&&this.t>=this.cham[0][0])this.chama(this.cham.shift()[1]);
+for(let n=1;n<4;n++)this.bt[n]=Math.max(0,this.bt[n]-DT);while(this.cham.length&&this.t>=this.cham[0][0]){const c=this.cham.shift();this.chama(c[1],c[2])}
+for(const p of this.gente)if(p.st===1&&!p.ap&&this.t-p.e>=.6){p.ap=1;this.aperta(p.para)}
 if(this.mot){const p=this.pos;this.pos=Math.min(3.15,Math.max(.85,p+this.mot*VEL*DT));this.desl+=Math.abs(this.pos-p);if(this.porta>0)this.falha('porta','A cabine andou com a porta aberta.');if(this.pos>=3.15||this.pos<=.85)this.falha('limite','A cabine passou do último andar.')}
-else{const a=Math.round(this.pos);if(Math.abs(this.pos-a)<=.12)this.pos+=Math.max(-DT*.2,Math.min(DT*.2,a-this.pos))}
-const q=this.porta;this.porta=Math.min(1,Math.max(0,q+(this.alvo?DT:-DT)));if(this.porta<1e-6)this.porta=0;
-if(this.porta>=1){if(this.aberta===null)this.aberta=this.t;const a=this.sensor('andar');if(a&&this.pend[a]!==null){this.espera=Math.max(this.espera,this.t-this.pend[a]);this.pend[a]=null;this.ordem.push(a)}}else if(this.porta<=0)this.aberta=null;
+else{const a=Math.round(this.pos);if(Math.abs(this.pos-a)<=.14)this.pos+=Math.max(-DT*.4,Math.min(DT*.4,a-this.pos))}
+const q=this.porta;this.porta=Math.min(1,Math.max(0,q+(this.alvo?2:-2)*DT));if(this.porta<1e-6)this.porta=0;
+if(this.porta>=1){if(this.aberta===null)this.aberta=this.t;const a=this.sensor('andar');if(a){if(this.pend[a]!==null){this.pend[a]=null;if(this.reg!==a){this.ordem.push(a);this.reg=a}}
+for(const p of this.gente){if(p.st===1&&p.para===a){p.st=2;p.f=this.t;this.entregues++}else if(!p.st&&p.de===a){p.e=this.t;if(p.para)p.st=1;else{p.st=2;p.f=this.t;this.entregues++}}}}}else if(this.porta<=0){this.aberta=null;this.reg=0}
 if(this.t-this.log[this.log.length-1][0]>=.2-1e-9){this.log.push([this.t,this.pos-1,this.porta>.5?1:0]);if(this.log.length>1500)this.log.splice(0,500)}}}
 const F=(s,ks)=>ks.map(k=>s.falhas[k]).find(Boolean)||'';
-const SEG=['porta','fora','limite','pressa'],falta=s=>{const n=[1,2,3].find(n=>s.pend[n]!==null);return n?`O chamado do andar ${n} não foi atendido.`:''},ord=(s,L)=>falta(s)||(L.join()!==s.ordem.join()?`A ordem foi ${s.ordem.join(', ')}, e a melhor era ${L.join(', ')}.`:'');
+const SEG=['porta','fora','limite','pressa'],falta=s=>{const p=s.gente.find(p=>p.st<2);return p?p.st?`Um passageiro ficou na cabine. Ele queria ir para o andar ${p.para}.`:`A pessoa do andar ${p.de} ficou esperando.`:''},ord=(s,L)=>falta(s)||(L.join()!==s.ordem.join()?`A ordem foi ${s.ordem.join(', ')}, e a melhor era ${L.join(', ')}.`:'');
 const TESTS=[
 {nv:1,n:'Ir buscar',d:'A cabine está no andar 1 e alguém chama no 3. Vá até lá, abra a porta por 3 segundos e feche.',o:{nv:1,cham:[[2,3]]},T:30,f:s=>F(s,SEG)||falta(s)||(s.porta>0?'A porta não terminou fechada.':'')},
 {nv:1,n:'Um de cada vez',d:'Três chamados, cada um depois que o anterior foi atendido.',o:{nv:1,cham:[[2,2],[22,1],[42,3]]},T:70,f:s=>F(s,SEG)||falta(s)},
 {nv:1,n:'Já está aqui',d:'Alguém chama no andar em que a cabine já está. Basta abrir a porta.',o:{nv:1,cham:[[2,1]]},T:20,f:s=>F(s,SEG)||falta(s)||(s.desl>.3?'A cabine se moveu sem precisar.':'')},
-{nv:2,n:'Chamado no caminho',d:'Um segundo chamado acontece com a cabine andando. Ele não pode ser esquecido.',o:{nv:2,cham:[[2,3],[5,1]]},T:60,f:s=>F(s,SEG)||falta(s)},
-{nv:2,n:'Porta aberta',d:'Dois botões são apertados enquanto a porta está aberta.',o:{nv:2,cham:[[2,2],[8,3],[9,1]]},T:80,f:s=>F(s,SEG)||falta(s)},
-{nv:2,n:'Hora de movimento',d:'Vários chamados em sequência, alguns repetidos.',o:{nv:2,cham:[[2,3],[3,1],[6,2],[7,2],[30,1],[33,3],[36,2]]},T:140,f:s=>F(s,SEG)||falta(s)},
-{nv:3,n:'De passagem',d:'A cabine vai do 1 para o 3, e alguém chama no 2 antes de ela passar.',o:{nv:3,cham:[[2,3],[3,2]]},T:50,f:s=>F(s,SEG)||ord(s,[2,3])},
-{nv:3,n:'Sem vaivém',d:'Com a cabine subindo, chamam no andar 1. Termine a subida antes de voltar.',o:{nv:3,cham:[[2,2],[3,3],[4,1]]},T:70,f:s=>F(s,SEG)||ord(s,[2,3,1])},
-{nv:3,n:'Descendo também',d:'A mesma ideia vale na descida.',o:{nv:3,cham:[[2,3],[14.5,1],[15.5,2]]},T:70,f:s=>F(s,SEG)||ord(s,[3,2,1])}];
+{nv:2,n:'Escolher o destino',d:'Uma pessoa chama no andar 3, entra e aperta o andar 1. Leve-a até lá.',o:{nv:2,cham:[[2,3,1]]},T:50,f:s=>F(s,SEG)||falta(s)},
+{nv:2,n:'Chamado no caminho',d:'Outra pessoa chama com a cabine andando. Ninguém pode ser esquecido.',o:{nv:2,cham:[[2,3,2],[5,1,3]]},T:90,f:s=>F(s,SEG)||falta(s)},
+{nv:2,n:'Hora de movimento',d:'Seis pessoas com destinos sorteados, algumas ao mesmo tempo.',o:{nv:2,cham:sorteio(7,6,9)},T:220,f:s=>F(s,SEG)||falta(s)},
+{nv:3,n:'De passagem',d:'A cabine vai do 1 para o 3, e alguém chama no 2 antes de ela passar.',o:{nv:3,cham:[[2,3,1],[3,2,3]]},T:80,f:s=>F(s,SEG)||ord(s,[2,3,1])},
+{nv:3,n:'Descendo também',d:'Uma pessoa desce do 3 para o 1, e outra chama no 2.',o:{nv:3,cham:[[2,3,1],[12,2,1]]},T:80,f:s=>F(s,SEG)||ord(s,[3,2,1])},
+{nv:3,n:'Dia cheio',d:'Doze pessoas com destinos sorteados. Entregue todas em até 110 segundos.',o:{nv:3,cham:sorteio(21,12,5)},T:400,f:s=>F(s,SEG)||falta(s)||(Math.max(...s.gente.map(p=>p.f))>110?`A última pessoa chegou aos ${Math.round(Math.max(...s.gente.map(p=>p.f)))} s.`:'')}];
 function check(p,c){const s=new Sim(c.o);s.load(p);try{while(s.t<c.T)s.tick()}catch(e){if(!(e instanceof Erro))throw e;return(e.node!=null?'Erro em um bloco: ':`Erro na linha ${e.line}: `)+e.message}return c.f(s)}
 //FIM
 </script>
@@ -380,11 +384,13 @@ $(id).setAttribute('viewBox',`0 0 600 ${H+faixas.length*16+20}`);
 $(id).innerHTML=`<rect x="${X0}" y="0" width="${X1-X0}" height="${H}" fill="light-dark(#fff,#0b0f14)" opacity=".55"/>`+marcas.map(m=>`<path d="M${X0} ${py(m[0])}H${X1}" stroke="var(--sceneink)" opacity=".25"/><text x="${X0-5}" y="${+py(m[0])+4.5}" text-anchor="end">${m[1]}</text>`).join('')+(g.length?`<polyline points="${g.map(l=>px(l[0])+','+py(l[1])).join(' ')} ${px(t)},${py(g[g.length-1][1])}" fill="none" stroke="var(--act)" stroke-width="3" stroke-linejoin="round"/>`:'')+
 faixas.map((f,j)=>{let o='',a=null;const y=H+4+j*16;for(const l of[...g,[t]]){const v=l[f[1]];if(v&&a===null)a=l[0];else if(!v&&a!==null){o+=`<rect x="${px(a)}" y="${y}" width="${Math.max(2,px(l[0])-px(a)).toFixed(1)}" height="11" fill="${f[2]}"/>`;a=null}}return`<text x="${X0-5}" y="${y+10}" text-anchor="end" style="font-size:11px">${f[0]}</text><rect x="${X0}" y="${y}" width="${X1-X0}" height="11" fill="var(--sceneink)" opacity=".12"/>${o}`}).join('')+[0,.25,.5,.75,1].map(f=>`<text x="${px(t0+J*f)}" y="${H+faixas.length*16+16}" text-anchor="${f===1?'end':f?'middle':'start'}">${Math.round(t0+J*f)}${f?'':' s'}</text>`).join('')}
 function draw(){{const y=302-(sim.pos-1)*100;$('cab').setAttribute('transform',`translate(0 ${y.toFixed(1)})`);$('cabo').setAttribute('d',`M270 0V${(y-86).toFixed(1)}`);const w=52-44*sim.porta;$('pe').setAttribute('width',w);$('pd').setAttribute('width',w);$('pd').setAttribute('x',322-w);
-for(const n of[1,2,3]){$('q'+n).style.display=sim.pend[n]!==null?'':'none';$('l'+n).setAttribute('class','lp'+(sim.bt[n]>0?' on':''))}
+const CP=['#3d7edb','#e4572e','#1fa463','#8a4fd0','#d99a00'],fig=(x,y,p,e)=>`<g transform="translate(${x} ${y}) scale(${e})"><path d="M-14 0V-22Q-14 -32 0 -32Q14 -32 14 -22V0Z" fill="${CP[p.k%5]}" stroke="#241f18" stroke-width="3"/><circle cy="-44" r="10" fill="#f2b134" stroke="#241f18" stroke-width="3"/>${p.para?`<text y="-7" text-anchor="middle" style="fill:#fff;font-size:18px;font-weight:700">${p.para}</text>`:''}</g>`;
+$('gente').innerHTML=[1,2,3].map(n=>sim.gente.filter(p=>!p.st&&p.de===n).slice(0,4).map((p,i)=>fig(156-i*27,302-(n-1)*100,p,.9)).join('')).join('');$('dentro').innerHTML=sim.gente.filter(p=>p.st===1).slice(0,5).map((p,i)=>fig(232+i*19,-3,p,.8)).join('');
+for(const n of[1,2,3]){$('l'+n).setAttribute('class','lp'+(sim.bt[n]>0?' on':''))}
 for(const n of SENS){const v=sim.sensor(n);$('p'+n).setAttribute('class','p'+(v?' on':''));$('p'+n).lastElementChild.textContent=n+' = '+(n==='andar'?v:v?1:0)}
 $('mt').textContent=sim.mot>0?'Subindo':sim.mot<0?'Descendo':'Parado';$('od').textContent=sim.ordem.length?'Atendidos: '+sim.ordem.slice(-6).join(', '):'';
 graf('gr',sim.log,60,2,[[0,'1'],[1,'2'],[2,'3']],[['porta',2,'#d9a400']]);
-$('n1').textContent=sim.ordem.length;$('n2').textContent=fmt(+sim.desl.toFixed(1));}
+$('n1').textContent=sim.entregues;$('n2').textContent=fmt(+sim.desl.toFixed(1));}
 const fs_=Object.values(sim.falhas);$('n0').textContent=Math.round(sim.t)+' s';$('nf').textContent=fs_.length;$('bf').className=fs_.length?'bad':'';
 const ft=fs_.slice(-2).join(' ');if($('flt').textContent!==ft)$('flt').textContent=ft;
 const vs=Object.entries(sim.vars);$('vars').textContent=vs.length?'Variáveis: '+vs.map(([k,v])=>k+' = '+fmt(v)).join(', '):'';
@@ -421,7 +427,7 @@ $('clear').onclick=()=>{if(mode==='flow'){if(fl.n.length){keep();fl={n:[],e:[]};
 function setMode(m){mode=m;const f=m==='flow';$('ed').hidden=$('pal').hidden=$('esl').hidden=f;$('fx').hidden=!f;$('mc').setAttribute('aria-pressed',!f);$('mf').setAttribute('aria-pressed',f);
 $('ex').innerHTML='<option value="">Exemplos…</option><option value="0">Com uma falha</option>'+(f?'':'<option value="3">Com uma falha, usando { }</option>')+'<option value="1">Só a porta</option>';sel=pend=null;touched();insp()}
 $('mc').onclick=()=>{if(mode!=='code'){setMode('code');reset();say('Monte sua lógica e clique em Executar.')}};$('mf').onclick=()=>{if(mode!=='flow'){setMode('flow');reset();say('Monte sua lógica e clique em Executar.')}};
-for(const n of[1,2,3])$('k'+n).onclick=()=>{sim.chama(n);draw()};
+const outro=n=>nivel>1?1+(n+Math.floor(Math.random()*2))%3:0;for(const n of[1,2,3])$('k'+n).onclick=()=>{sim.chama(n,outro(n));draw()};$('ks').onclick=()=>{const n=1+Math.floor(Math.random()*3);sim.chama(n,outro(n));draw()};
 $('nvs').onclick=e=>{const b=e.target.closest('button');if(!b||+b.dataset.n===nivel)return;setNivel(+b.dataset.n);reset();save();say('Nível alterado. Seu programa foi mantido.')};
 $('test').onclick=()=>{let p;err=0;badN=null;try{p=build()}catch(e){fail(e);TESTS.forEach((_,i)=>{$('r'+i).textContent=(mode==='flow'?'Corrija o fluxograma antes de testar: ':`Corrija a linha ${e.line} antes de testar: `)+e.message;$('r'+i).className='r'});return}
 TESTS.forEach((t,i)=>{const m=check(p,t);$('r'+i).textContent=m?'Falhou. '+m:'Passou';$('r'+i).className='r'+(m?'':' pass')})};
@@ -445,7 +451,7 @@ $('bop').onclick=()=>$('arqin').click();
 $('arqin').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>1e6)throw new Erro('Este arquivo é grande demais para ser do laboratório.',0);const o=lerArquivo(await f.text());if(fl.n.length)keep();fl=o.fl;ed.value=o.code;paint();setMode(o.mode);if(typeof setNivel==='function'&&[1,2,3].includes(o.nivel))setNivel(o.nivel);reset();$('nome').value=o.aluno;say(`Arquivo aberto${o.aluno?' de '+o.aluno:''}${o.em?', salvo em '+o.em:''}.`)}catch(x){if(!(x instanceof Erro))throw x;say(x.message,true)}};
 function start(d){d=d||{};let on=d.esc;if(on==null)try{on=localStorage.getItem('lab-escopos')!=='0'}catch{on=true}$('esc').checked=on;escopo();try{localStorage.removeItem('elevador-codigo')}catch{}
 if(d.code==null)try{Object.assign(d,JSON.parse(sessionStorage.getItem('elevador'))||{})}catch{}
-ed.value=d.code||'';if(d.fl&&Array.isArray(d.fl.n)&&Array.isArray(d.fl.e))fl=d.fl;if(d.sp)$('speed').value=d.sp;setNivel([1,2,3].includes(d.nivel)?d.nivel:1);
+ed.value=d.code||'';if(d.fl&&Array.isArray(d.fl.n)&&Array.isArray(d.fl.e))fl=d.fl;if([...$('speed').options].some(o=>o.value===String(d.sp)))$('speed').value=d.sp;setNivel([1,2,3].includes(d.nivel)?d.nivel:1);
 sim=new Sim({nv:nivel});paint();setMode(d.mode==='flow'?'flow':'code');say('Leia o enunciado, monte sua lógica e clique em Executar.')}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),esc:$('esc').checked,sp:$('speed').value}));
 hot?.ready?hot.ready(start):start(hot?.data);
