@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Simulador do tanque</title>
-<meta name="claude:search" content="Simulador didático de um tanque d'água com bomba e três sensores. O aluno escreve pseudocódigo em português, executa direto ou passo a passo, com barras coloridas marcando cada escopo, e vê a água, os sensores e a bomba reagirem. Traz quatro desafios com correção automática e um guia de comandos. Também: exercício de algoritmos, lógica de programação, Portugol, controle de nível.">
+<meta name="claude:search" content="Simulador didático de um tanque d'água com bomba e três sensores. O aluno começa em branco e escreve pseudocódigo em português ou monta um fluxograma arrastando blocos e setas, executa direto ou passo a passo, com barras coloridas marcando cada escopo, e vê a água, os sensores e a bomba reagirem. Traz quatro desafios com correção automática e um guia de comandos. Também: exercício de algoritmos, lógica de programação, Portugol, controle de nível.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>
@@ -20,6 +20,21 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 #prog{padding:20px max(16px,2vw);display:flex;flex-direction:column;gap:12px}
 .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}h1{font-size:32px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
+[hidden]{display:none!important}textarea::placeholder{color:var(--soft);opacity:1}
+#tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--line)}#tabs button{border:0;border-radius:0;background:none;color:var(--soft);margin-bottom:-2px;border-bottom:4px solid transparent}#tabs [aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--act)}
+#fx{display:contents}#insp{order:1}#fpal [data-t]{touch-action:none;cursor:grab;border-width:2px}
+[data-t=ini],[data-t=fim]{--f:light-dark(#dde4ea,#36444f)}[data-t=acao]{--f:light-dark(#cfe8fb,#12405f)}[data-t=dec]{--f:light-dark(#ffd9ec,#5a1f42)}
+#fpal [data-t],.ghost{background:var(--f);color:var(--ink)}#fpal [data-t=ini],#fpal [data-t=fim]{border-radius:22px}
+.ghost{position:fixed;z-index:9;padding:10px 18px;border:2px solid var(--ink);border-radius:8px;pointer-events:none;transform:translate(-50%,-50%);font-weight:500}
+#cv{position:relative;border:1.5px solid var(--line);border-radius:8px;overflow:auto;height:500px;background:radial-gradient(var(--line) 1px,transparent 1.2px) 0 0/20px 20px local}
+#fs{display:block;min-width:100%;min-height:100%;outline-offset:-3px}#fs text{font:500 13px var(--mono);fill:var(--ink);text-anchor:middle;pointer-events:none}
+#vazio{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:0 40px;color:var(--soft);pointer-events:none}
+.nd{touch-action:none;cursor:move}.nd .b{fill:var(--f);stroke:var(--ink);stroke-width:1.8}.nd.sel .b{stroke:var(--act);stroke-width:3.5}.nd.on .b{fill:var(--hl);stroke-width:3.5}.nd.bad .b{fill:light-dark(#ffd9d6,#5c1f1c);stroke:var(--bad);stroke-width:3.5}
+.pt{cursor:crosshair;touch-action:none}.pt .h{fill:transparent}.pt .o{fill:var(--bg);stroke:var(--act);stroke-width:3}.pt.lig .o{fill:var(--act)}.pt.pend .o{fill:var(--bad);stroke:var(--bad)}
+#fs .pt text{font:700 13px Rubik,sans-serif;fill:var(--act)}
+.eg path{fill:none;stroke:var(--ink);stroke-width:2}.eg .hit{stroke:transparent;stroke-width:16;cursor:pointer}.eg.sel .ln{stroke:var(--act);stroke-width:4}
+#tmp{fill:none;stroke:var(--act);stroke-width:3;stroke-dasharray:6 5;pointer-events:none}
+#insp{min-height:104px;display:flex;flex-direction:column;gap:8px}#insp .row button{font-size:14px;padding:0 10px}#insp input{width:100%;min-height:44px;font:16px var(--mono);padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}#insp p{color:var(--soft)}
 #volta{color:var(--act);align-self:flex-start}
 #pal button{font:14px var(--mono);padding:0 10px}
 #ed{border:1.5px solid var(--line);border-radius:8px;overflow:auto;height:368px;display:flex;font:15px/24px var(--mono);position:relative}
@@ -45,11 +60,15 @@ textarea{border:0;background:none;color:transparent;caret-color:var(--ink);resiz
 <section id="prog">
 <a id="volta" href="../">Laboratório de Algoritmos UniSENAI</a>
 <div class="top"><h1>Simulador do tanque</h1>
-<select id="ex" aria-label="Carregar exemplo"><option value="">Exemplos…</option><option value="0">Com uma falha</option><option value="3">Com uma falha, usando { }</option><option value="1">Sem repetição</option><option value="2">Em branco</option></select></div>
-<div class="row"><button class="main" id="run">Executar</button><button id="step">Passo</button><button id="reset">Reiniciar</button>
+<select id="ex" aria-label="Carregar exemplo"><option value="">Exemplos…</option></select></div>
+<div id="tabs" role="group" aria-label="Forma de programar"><button id="mc" aria-pressed="true">Pseudocódigo</button><button id="mf" aria-pressed="false">Fluxograma</button></div>
+<div class="row"><button class="main" id="run">Executar</button><button id="step">Passo</button><button id="reset">Reiniciar</button><button id="clear">Limpar</button>
 <select id="speed" aria-label="Velocidade"><option value="3">Devagar</option><option value="12" selected>Normal</option><option value="60">Rápido</option></select><label id="esl"><input type="checkbox" id="esc" checked>Mostrar barras</label></div>
-<div id="ed"><div id="gut" aria-hidden="true"><div id="num"></div><div id="bars"></div></div><div id="in"><div id="mark"></div><pre id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Pseudocódigo" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div></div>
-<p id="say" role="status">Execute o programa e observe a origem: ele tem uma falha.</p>
+<div id="ed"><div id="gut" aria-hidden="true"><div id="num"></div><div id="bars"></div></div><div id="in"><div id="mark"></div><pre id="hl" aria-hidden="true"></pre><textarea id="code" aria-label="Pseudocódigo" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder="Escreva seu programa aqui"></textarea></div></div>
+<div id="fx" hidden><div class="row" id="fpal"><button data-t="ini">Início</button><button data-t="acao">Ação</button><button data-t="dec">Decisão</button><button data-t="fim">Fim</button><button id="undo">Desfazer</button></div>
+<div id="cv"><svg id="fs" tabindex="0" role="application" aria-label="Fluxograma"></svg><p id="vazio">Arraste os blocos para cá. Depois puxe uma seta da bolinha de saída até o próximo bloco.</p></div>
+<div id="insp"></div></div>
+<p id="say" role="status">Monte sua lógica e clique em Executar.</p>
 <div id="out" aria-label="Saída do escreva"></div>
 <div class="row" id="pal" aria-label="Inserir comando"></div>
 </section>
@@ -131,6 +150,7 @@ sensor_origem</dt><dd>Valem <code>1</code> quando a água alcança o sensor e <c
 <dt>escreva("Ciclos: ", ciclos)</dt><dd>Mostra uma mensagem abaixo do código.</dd>
 <dt>esperar 2</dt><dd>Pausa o programa por 2 segundos simulados. A água continua se movendo.</dd>
 <dt>Tab   Shift+Tab</dt><dd>Avança ou recua uma linha ou a seleção. Cada barra colorida liga o início ao fim de um escopo; tracejada, falta fechar. Para sair do editor pelo teclado, use Esc e depois Tab.</dd>
+<dt>Fluxograma</dt><dd>Arraste um bloco para a área ou clique nele. Puxe a seta da bolinha até o próximo bloco, ou clique na bolinha e depois no bloco. Na ação vai um comando, como <code>ligar bomba</code>. Na decisão, só a condição, como <code>sensor_alto == 0</code>. Para repetir, leve a seta de volta a um bloco anterior.</dd>
 <dt>// comentário</dt><dd>É ignorado. Acentos e maiúsculas são opcionais. Cada comando leva 0,2 s simulado.</dd></dl></section>
 <script>
 //LOGICA
@@ -185,10 +205,23 @@ function not(){const s=pk();return eat('nao')?{k:'nao',a:not(),l:s.l}:cmp()}
 const and=bin(not,['e']),expr=bin(and,['ou']);
 const st=pk(),has=eat('inicio');const p=block(has?['fim']:[],has?st:null);if(has)eat('fim');if(pk().t!=='eof')throw new Erro(`Há comandos depois do "fim".`,pk().l);
 if(!p.length)throw new Erro('O programa ainda não tem comandos.',1);return p}
+const nome=n=>n.t==='ini'?'Início':n.t==='fim'?'Fim':n.s.trim()||(n.t==='dec'?'decisão sem condição':'ação sem comando');
+function compile(g){const bad=(m,n)=>{const e=new Erro(m,0);if(n)e.node=n.id;throw e};if(!g.n.length)bad('O fluxograma está vazio. Comece pelo bloco Início.');
+const ini=g.n.filter(n=>n.t==='ini');if(!ini.length)bad('Falta o bloco Início.');if(ini.length>1)bad('Há mais de um bloco Início.',ini[1]);
+const by=new Map(g.n.map(n=>[n.id,n])),m=new Map(),q=[ini[0]];
+while(q.length){const n=q.shift();if(m.has(n.id))continue;const c={id:n.id,t:n.t};m.set(n.id,c);
+if(n.t==='acao'||n.t==='dec'){if(!n.s.trim())bad(n.t==='dec'?'Esta decisão está sem condição.':'Esta ação está sem comando.',n);
+try{if(n.t==='dec')c.c=parse(`se (${n.s}\n) { ligar bomba }`)[0].c;else{c.p=parse(n.s);if(c.p.some(x=>x.k==='se'||x.k==='enq'))throw new Erro('Para decidir ou repetir, use um bloco de decisão e as setas.',1)}}catch(e){if(e instanceof Erro)e.node=n.id;throw e}}
+if(n.t!=='fim')for(const p of n.t==='dec'?['a','b']:['a']){const e=g.e.find(e=>e.f===n.id&&e.p===p);if(!e)bad(n.t==='dec'?`A saída ${p==='a'?'Sim':'Não'} está sem seta.`:'A saída deste bloco está sem seta.',n);c[p]=e.t;q.push(by.get(e.t))}}
+return{ini:ini[0].id,m}}
 const fmt=v=>v===true?'verdadeiro':v===false?'falso':typeof v==='number'?String(+v.toFixed(3)).replace('.',','):v;
 const bool=v=>v===1?true:v===0?false:v,same=(a,b)=>typeof a==='string'||typeof b==='string'?a===b:+a===+b;
-class Sim{constructor(o){Object.assign(this,{t:0,D:45,O:70,cons:2,inflow:1,pump:false,starts:0,dryT:0,spill:0,vars:{},out:[],line:0,msg:'',done:true,gen:null,dry:false,over:false},o)}
-load(p){this.pump=false;this.vars={};this.out=[];this.line=0;this.done=false;this.gen=this.run(p)}
+class Sim{constructor(o){Object.assign(this,{t:0,D:45,O:70,cons:2,inflow:1,pump:false,starts:0,dryT:0,spill:0,vars:{},out:[],line:0,node:null,msg:'',done:true,gen:null,dry:false,over:false},o)}
+load(p){this.pump=false;this.vars={};this.out=[];this.line=0;this.node=null;this.done=false;this.gen=Array.isArray(p)?this.run(p):this.flow(p)}
+*flow(g){let n=g.m.get(g.ini);try{for(;;){this.node=n.id;if(n.t==='fim'){this.msg='Chegou ao Fim.';yield;return}
+if(n.t==='ini'){this.msg='O programa começou.';yield}else if(n.t==='dec'){const v=this.cond({c:n.c,l:1});this.msg=`A condição é ${v?'verdadeira: segue pelo Sim':'falsa: segue pelo Não'}.`;yield;if(!v){n=g.m.get(n.b);continue}}
+else for(const _ of this.run(n.p)){this.line=0;yield}
+n=g.m.get(n.a)}}catch(e){if(e instanceof Erro)e.node=n.id;throw e}}
 sensor(n){return n==='sensor_baixo'?this.D>=LOW:n==='sensor_alto'?this.D>=HIGH:this.O>=SRC}
 set(on){if(on&&!this.pump&&!this.starts++)this.early=this.O<SRC;this.pump=on}
 ev(e){const B=v=>{v=bool(v);if(typeof v!=='boolean')throw new Erro(`Aqui preciso de verdadeiro ou falso, mas o valor é ${fmt(v)}.`,e.l);return v},N=v=>{if(typeof v==='boolean')return+v;if(typeof v!=='number')throw new Erro(`Aqui preciso de um número, mas o valor é ${fmt(v)}.`,e.l);return v};
@@ -204,7 +237,7 @@ else if(s.k==='bomba'){const same=this.pump===s.on;this.set(s.on);at(`A bomba ${
 else if(s.k==='esp'){const n=this.ev(s.x);if(typeof n!=='number'||n<0)throw new Erro('"esperar" precisa de um número de segundos.',s.l);for(let j=0,m=Math.max(1,Math.round(n/DT));j<m;j++){at(`Esperando ${fmt(n)} s.`);yield}}
 else if(s.k==='esc'){this.out.push(s.xs.map(x=>fmt(this.ev(x))).join(''));if(this.out.length>50)this.out.shift();at('Escreveu uma mensagem.');yield}
 else{let v=this.ev(s.x);if(s.n==='bomba'){v=bool(v);if(typeof v!=='boolean')throw new Erro('A bomba só aceita 1 (ligada) ou 0 (desligada).',s.l);this.set(v)}else this.vars[s.n]=v;at(`${s.n} agora vale ${fmt(v)}.`);yield}}}
-tick(){if(!this.done&&this.gen.next().done){this.done=true;this.line=0;this.msg=`O programa terminou e não lê mais os sensores. A bomba ficou ${this.pump?'ligada':'desligada'}.`}
+tick(){if(!this.done&&this.gen.next().done){this.done=true;this.line=0;this.node=null;this.msg=`O programa terminou e não lê mais os sensores. A bomba ficou ${this.pump?'ligada':'desligada'}.`}
 this.t+=DT;this.O=Math.min(100,this.O+this.inflow*DT);this.dry=false;
 if(this.pump){const q=Math.min(PUMP*DT,Math.max(0,this.O-INTAKE));this.O-=q;this.D+=q;if(q<PUMP*DT*.99){this.dry=true;this.dryT+=DT}}
 this.D=Math.max(0,this.D-this.cons*DT);this.over=this.D>100;if(this.over){this.spill+=this.D-100;this.D=100}}}
@@ -213,7 +246,7 @@ const TESTS=[
 {n:'A origem seca no meio',d:'Há pouca água na origem e não chega mais. Proteja a bomba.',o:{D:10,O:40,inflow:0,cons:0},T:60,f:s=>s.max<20?'A bomba não aproveitou a água disponível.':s.pump?'A bomba ficou ligada com a origem abaixo do sensor.':''},
 {n:'A água volta',d:'A origem começa abaixo do sensor e enche aos poucos. Espere e depois encha o tanque.',o:{D:10,O:10,inflow:7,cons:0},T:90,f:s=>s.early?'A bomba ligou antes de a água alcançar o sensor da origem.':s.max<HIGH?`O tanque só chegou a ${Math.round(s.max)}%.`:s.pump?'A bomba continuou ligada com o tanque cheio.':''},
 {n:'Uso contínuo',d:'Há consumo por 3 minutos. Mantenha água no tanque com no máximo 6 partidas da bomba.',o:{D:50,O:90,inflow:3,cons:2},T:180,f:s=>s.min<15?`O nível caiu para ${Math.round(s.min)}%.`:s.starts>6?`A bomba partiu ${s.starts} vezes. Use os dois sensores do tanque para ela ligar e desligar menos.`:''}];
-function check(p,c){const s=new Sim(c.o);s.load(p);s.max=s.min=s.D;try{while(s.t<c.T){s.tick();s.max=Math.max(s.max,s.D);s.min=Math.min(s.min,s.D)}}catch(e){if(!(e instanceof Erro))throw e;return`Erro na linha ${e.line}: ${e.message}`}
+function check(p,c){const s=new Sim(c.o);s.load(p);s.max=s.min=s.D;try{while(s.t<c.T){s.tick();s.max=Math.max(s.max,s.D);s.min=Math.min(s.min,s.D)}}catch(e){if(!(e instanceof Erro))throw e;return(e.node!=null?'Erro em um bloco: ':`Erro na linha ${e.line}: `)+e.message}
 return s.dryT>0?`A bomba funcionou a seco por ${fmt(+s.dryT.toFixed(1))} s.`:s.spill>0?'O tanque transbordou.':c.f(s)}
 //FIM
 </script>
@@ -230,10 +263,7 @@ fim`,`inicio
     se (sensor_alto == 0) faca
         ligar bomba
     fimse
-fim`,`inicio
-    // escreva seu programa aqui
-
-fim`,`inicio
+fim`,'',`inicio
     enquanto (1) {
         se (sensor_alto == 1) {
             desligar bomba;
@@ -242,9 +272,12 @@ fim`,`inicio
         }
     }
 fim`];
-const PAL=[['ligar bomba','ligar bomba'],['desligar bomba','desligar bomba'],['se','se (|) faca\n    \nfimse'],['se / senao','se (|) faca\n    \nsenao\n    \nfimse'],['enquanto','enquanto (|) faca\n    \nfimenquanto'],['se { }','se (|) {\n    \n}'],['se / senao { }','se (|) {\n    \n} senao {\n    \n}'],['enquanto { }','enquanto (|) {\n    \n}'],...SENS.map(s=>[s,s]),['== 1',' == 1'],['== 0',' == 0']];
+const FEX=[{n:[{id:1,t:'ini',x:170,y:40,s:''},{id:2,t:'dec',x:170,y:150,s:'sensor_alto == 1',sw:1},{id:3,t:'acao',x:170,y:270,s:'ligar bomba'},{id:4,t:'acao',x:370,y:270,s:'desligar bomba'}],e:[{f:1,p:'a',t:2},{f:2,p:'b',t:3},{f:2,p:'a',t:4},{f:3,p:'a',t:2},{f:4,p:'a',t:2}]},
+{n:[{id:1,t:'ini',x:170,y:40,s:''},{id:2,t:'dec',x:170,y:150,s:'sensor_alto == 0'},{id:3,t:'acao',x:170,y:270,s:'ligar bomba'},{id:4,t:'fim',x:170,y:370,s:''}],e:[{f:1,p:'a',t:2},{f:2,p:'a',t:3},{f:2,p:'b',t:4},{f:3,p:'a',t:4}]}];
+const PAL=[['inicio / fim','inicio\n    |\nfim'],['ligar bomba','ligar bomba'],['desligar bomba','desligar bomba'],['se','se (|) faca\n    \nfimse'],['se / senao','se (|) faca\n    \nsenao\n    \nfimse'],['enquanto','enquanto (|) faca\n    \nfimenquanto'],['se { }','se (|) {\n    \n}'],['se / senao { }','se (|) {\n    \n} senao {\n    \n}'],['enquanto { }','enquanto (|) {\n    \n}'],...SENS.map(s=>[s,s]),['== 1',' == 1'],['== 0',' == 0']];
 $('pal').innerHTML=PAL.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
 $('lst').innerHTML=TESTS.map((t,i)=>`<div><h3>${t.n}</h3><p>${t.d}</p><p class="r" id="r${i}">Ainda não testado</p></div>`).join('');
+let mode='code',fl={n:[],e:[]},sel=null,pend=null,badN=null,hist=[],dragS=null;
 let sim=new Sim(),prog=null,playing=false,err=0,acc=0,lt=0,lastLine=-1;
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function paint(){const v=ed.value,L=v.split('\n'),st=[],bars=[];let last=0,shutIf=false;const shut=(x,b,open)=>bars.push({...x,b,open});
@@ -266,6 +299,67 @@ $('num').textContent=L.map((_,i)=>i+1).join('\n');const wd=bars.length?Math.max(
 $('bars').innerHTML=bars.map(b=>`<i class="d${b.d%5}${b.open?' open':''}" style="left:${b.d*8}px;top:${18+b.a*24}px;height:${Math.max(4,(b.b-b.a)*24+4)}px"></i>`).join('')}
 function mark(){const l=err||sim.line,m=$('mark');m.style.display=l?'block':'none';m.className=err?'err':'';m.style.top=8+(l-1)*24+'px';if(l&&l!==lastLine){const e=$('ed'),y=8+(l-1)*24;if(y<e.scrollTop)e.scrollTop=y-24;else if(y+24>e.scrollTop+e.clientHeight-16)e.scrollTop=y-e.clientHeight+72}lastLine=l}
 function say(m,bad){const s=$('say');if(s.textContent!==m)s.textContent=m;s.className=bad?'err':''}
+// ---------- fluxograma
+const fs=$('fs'),W=n=>n.t==='dec'?Math.max(190,n.s.length*10+34):n.t==='acao'?Math.max(150,n.s.length*7.9+28):110,H=n=>n.t==='dec'?88:n.t==='acao'?46:40;
+const box=n=>({l:n.x-W(n)/2,r:n.x+W(n)/2,t:n.y-H(n)/2,b:n.y+H(n)/2}),node=id=>fl.n.find(n=>n.id===id);
+const port=(n,p)=>{const b=box(n);return n.t==='dec'&&(p==='b')!==!!n.sw?{x:b.r,y:n.y,right:1}:{x:n.x,y:b.b}};
+function route(e){const s=node(e.f),t=node(e.t),o=port(s,e.p),top=box(t).t,ay=top-14;
+const hit=(x,a,b)=>fl.n.some(n=>{const q=box(n);return n!==s&&n!==t&&x>q.l-4&&x<q.r+4&&q.b>a&&q.t<b});
+const ids=[...new Set(fl.e.map(x=>x.t))],k=ids.indexOf(e.t)*9;
+const lane=(right,a,b)=>{const ns=fl.n.map(box).filter(q=>q.b>a&&q.t<b);return right?Math.max(o.x,t.x,...ns.map(q=>q.r))+18+k:Math.max(6,Math.min(o.x,t.x,...ns.map(q=>q.l))-18-k)};
+if(o.right&&box(t).l>o.x+16&&Math.abs(t.y-o.y)<=H(t)/2+6&&!fl.n.some(n=>{const q=box(n);return n!==s&&n!==t&&q.l<box(t).l&&q.r>o.x&&q.t<o.y&&q.b>o.y})){const X=box(t).l-16;return{d:`M${o.x} ${o.y}H${X}V${t.y}H${box(t).l}`,x:o.x}}
+if(o.right)return t.x>o.x+8&&ay>=o.y&&!hit(t.x,o.y,top)?{d:`M${o.x} ${o.y}H${t.x}V${top}`,x:t.x}:(X=>({d:`M${o.x} ${o.y}H${X}V${ay}H${t.x}V${top}`,x:X}))(lane(1,Math.min(ay,o.y),Math.max(ay,o.y)));
+if(ay>=o.y+4&&!hit(o.x,o.y,ay))return{d:`M${o.x} ${o.y}V${ay}H${t.x}V${top}`,x:o.x};
+const y0=o.y+18,X=lane(s.x>t.x+20,Math.min(ay,y0),Math.max(ay,y0));return{d:`M${o.x} ${o.y}V${y0}H${X}V${ay}H${t.x}V${top}`,x:X}}
+function flow(){const R=fl.e.map(route),bs=fl.n.map(box);fs.setAttribute('width',Math.max(0,...bs.map(b=>b.r+50),...R.map(r=>r.x+24)));fs.setAttribute('height',Math.max(0,...bs.map(b=>b.b+70)));
+$('vazio').hidden=fl.n.length>0;$('undo').disabled=!hist.length;
+fs.innerHTML='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker></defs>'+
+fl.e.map((e,i)=>`<g class="eg${sel&&sel.e===i?' sel':''}" data-e="${i}"><path class="hit" d="${R[i].d}"/><path class="ln" d="${R[i].d}" marker-end="url(#ar)"/></g>`).join('')+
+fl.n.map(n=>{const b=box(n),w=W(n),h=H(n),ps=n.t==='fim'?[]:n.t==='dec'?['a','b']:['a'];
+return`<g class="nd${sel&&sel.n===n.id?' sel':''}${sim.node===n.id?' on':''}${badN===n.id?' bad':''}" data-n="${n.id}" data-t="${n.t}">${n.t==='dec'?`<path class="b" d="M${n.x} ${b.t}L${b.r} ${n.y}L${n.x} ${b.b}L${b.l} ${n.y}Z"/>`:`<rect class="b" x="${b.l}" y="${b.t}" width="${w}" height="${h}" rx="${n.t==='acao'?3:20}"/>`}<text x="${n.x}" y="${n.y+4.5}">${n.t==='ini'||n.t==='fim'?nome(n):esc(n.s)||'?'}</text></g>`+
+ps.map(p=>{const o=port(n,p);return`<g class="pt${fl.e.some(e=>e.f===n.id&&e.p===p)?' lig':''}${pend&&pend.f===n.id&&pend.p===p?' pend':''}" data-f="${n.id}" data-p="${p}"><circle class="h" cx="${o.x}" cy="${o.y}" r="17"/><circle class="o" cx="${o.x}" cy="${o.y}" r="6"/>${n.t==='dec'?`<text x="${o.right?o.x+20:o.x+22}" y="${o.right?o.y-10:o.y+15}">${p==='a'?'Sim':'Não'}</text>`:''}</g>`}).join('')}).join('')+'<path id="tmp"/>'}
+const CH={acao:['ligar bomba','desligar bomba','esperar 1'],dec:SENS.flatMap(s=>[s+' == 1',s+' == 0'])};
+function insp(){const I=$('insp'),n=sel&&sel.n!=null&&node(sel.n);
+if(pend){I.innerHTML='<p>Agora clique no bloco de destino. Esc cancela.</p>';return}
+if(sel&&sel.e!=null){I.innerHTML='<p>Seta selecionada.</p><div class="row"><button data-a="del">Excluir seta</button></div>';return}
+if(!n){I.innerHTML=fl.n.length?'<p>Selecione um bloco ou uma seta para editar.</p>':'';return}
+I.innerHTML=(CH[n.t]?`<input id="txt" aria-label="${n.t==='dec'?'Condição':'Comando'}" placeholder="${n.t==='dec'?'Condição, como sensor_alto == 0':'Comando, como ligar bomba'}" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row">${CH[n.t].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>`:`<p>Bloco ${nome(n)} selecionado.</p>`)+`<div class="row">${n.t==='dec'?'<button data-a="sw">Trocar Sim e Não de lado</button>':''}<button data-a="del">Excluir bloco</button></div>`;if($('txt'))$('txt').value=n.s}
+const snap=()=>JSON.stringify(fl),keep=j=>{hist.push(j||snap());if(hist.length>100)hist.shift()};
+function pick(x){sel=x;pend=null;flow();insp()}
+function undo(){if(!hist.length)return;fl=JSON.parse(hist.pop());sel=pend=null;touched();insp()}
+function del(){if(!sel)return;keep();if(sel.n!=null){fl.n=fl.n.filter(n=>n.id!==sel.n);fl.e=fl.e.filter(e=>e.f!==sel.n&&e.t!==sel.n)}else fl.e.splice(sel.e,1);sel=null;touched();insp()}
+const place=(n,x,y)=>{n.x=Math.max(W(n)/2+50,Math.round(x/10)*10);n.y=Math.max(H(n)/2+20,Math.round(y/10)*10)};
+function addN(t,x,y){keep();const n={id:Math.max(0,...fl.n.map(n=>n.id))+1,t,x:0,y:0,s:''};
+if(x==null){const a=sel&&node(sel.n)||fl.n[fl.n.length-1];x=a?a.x:200;y=a?box(a).b+44+H(n)/2:40;for(let k=0;k<60&&fl.n.some(m=>Math.abs(m.x-x)<(W(m)+W(n))/2&&Math.abs(m.y-y)<(H(m)+H(n))/2+30);k++)y+=20}
+place(n,x,y);fl.n.push(n);sel={n:n.id};pend=null;touched();insp();const c=$('cv');if(n.y+80>c.scrollTop+c.clientHeight)c.scrollTop=n.y+80-c.clientHeight}
+function link(f,p,t){const n=node(t);if(!n||t===f){say('Leve a seta até outro bloco.');return false}if(n.t==='ini'){say('Nenhuma seta entra no Início.');return false}
+keep();fl.e=fl.e.filter(e=>!(e.f===f&&e.p===p));fl.e.push({f,p,t});sel=null;pend=null;touched();insp();return true}
+const at=e=>{const b=fs.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]},under=(e,q)=>document.elementFromPoint(e.clientX,e.clientY)?.closest(q);
+fs.addEventListener('pointerdown',e=>{if(e.button)return;const P=e.target.closest('.pt'),N=e.target.closest('.nd'),E=e.target.closest('.eg'),[x,y]=at(e);
+if(pend&&N){e.preventDefault();const q=pend;if(!link(q.f,q.p,+N.dataset.n))pick(null);return}
+if(P){e.preventDefault();fs.focus({preventScroll:true});fs.setPointerCapture(e.pointerId);dragS={k:'l',f:+P.dataset.f,p:P.dataset.p,x,y};return}
+if(N){e.preventDefault();fs.focus({preventScroll:true});fs.setPointerCapture(e.pointerId);const n=node(+N.dataset.n);dragS={k:'n',n,dx:n.x-x,dy:n.y-y,x,y,j:snap()};pick({n:n.id});return}
+pick(E?{e:+E.dataset.e}:null)});
+fs.addEventListener('pointermove',e=>{const d=dragS;if(!d)return;const[x,y]=at(e);if(!d.m&&Math.hypot(x-d.x,y-d.y)<6)return;d.m=1;
+if(d.k==='n'){place(d.n,x+d.dx,y+d.dy);flow()}else{const o=port(node(d.f),d.p);$('tmp').setAttribute('d',`M${o.x} ${o.y}L${x} ${y}`)}});
+fs.addEventListener('pointerup',e=>{const d=dragS;dragS=null;if(!d)return;if(d.k==='n'){if(d.m){keep(d.j);save();flow()}return}
+if(!d.m){sel=null;pend={f:d.f,p:d.p};flow();insp();return}const N=under(e,'.nd');if(!N||!link(d.f,d.p,+N.dataset.n))flow()});
+fs.addEventListener('pointercancel',()=>{dragS=null;flow()});
+fs.addEventListener('dblclick',()=>$('txt')?.focus());
+$('fx').addEventListener('keydown',e=>{const inp=e.target.id==='txt';if(!inp&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}if(e.key==='Escape'){pick(null);return}if(inp||e.target!==fs)return;
+if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();del()}const m={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key],n=sel&&node(sel.n);if(m&&n){e.preventDefault();keep();place(n,n.x+m[0],n.y+m[1]);save();flow()}});
+let typed=null;$('insp').addEventListener('focusin',e=>{if(e.target.id==='txt')typed=snap()});
+$('insp').addEventListener('input',e=>{const n=node(sel.n);if(typed){keep(typed);typed=null}n.s=e.target.value;touched()});
+$('insp').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='del'){del();return}const n=node(sel.n);keep();if(b.dataset.a==='sw')n.sw=n.sw?0:1;else{n.s=b.dataset.c;place(n,n.x,n.y)}touched();insp()};
+$('undo').onclick=undo;
+for(const b of document.querySelectorAll('#fpal [data-t]')){let g=null,s=null,skip=false;
+b.addEventListener('pointerdown',e=>{if(e.button)return;s=[e.clientX,e.clientY];skip=false;b.setPointerCapture(e.pointerId)});
+b.addEventListener('pointermove',e=>{if(!s)return;if(!g&&Math.hypot(e.clientX-s[0],e.clientY-s[1])>6){g=document.createElement('div');g.className='ghost';g.dataset.t=b.dataset.t;g.textContent=b.textContent;document.body.append(g);skip=true}if(g){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}});
+const end=e=>{s=null;if(!g)return;g.remove();g=null;if(e.type==='pointerup'&&under(e,'#cv')){const[x,y]=at(e);addN(b.dataset.t,x,y)}};b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
+b.addEventListener('click',()=>{if(skip){skip=false;return}addN(b.dataset.t)})}
+let shown=null;function lit(){if(mode!=='flow')return;const k=sim.node+'|'+badN;if(k===shown)return;shown=k;for(const g of fs.querySelectorAll('.nd')){const i=+g.dataset.n;g.classList.toggle('on',i===sim.node);g.classList.toggle('bad',i===badN);
+if(i===badN||i===sim.node&&!dragS){const c=$('cv'),n=node(i);if(n.y-60<c.scrollTop)c.scrollTop=n.y-80;else if(n.y+60>c.scrollTop+c.clientHeight)c.scrollTop=n.y+80-c.clientHeight}}}
+// ---------- fim do fluxograma
 const n1=v=>fmt(+v.toFixed(1));
 function draw(){const y1=290-2.1*sim.D,y2=410-1.7*sim.O;for(const[a,y]of[['wd',y1],['wo',y2]]){$(a).setAttribute('y',y);$(a+2).setAttribute('y',y)}
 $('wd2').style.display=sim.D>.5?'':'none';$('wo2').style.display=sim.O>.5?'':'none';
@@ -280,17 +374,20 @@ $('lo').value=sim.O;$('ld').value=sim.D;$('o1').textContent=Math.round(sim.O)+'%
 $('o3').textContent=fmt(sim.inflow)+' %/s';$('o4').textContent=fmt(sim.cons)+' %/s';
 const vs=Object.entries(sim.vars);$('vars').textContent=vs.length?'Variáveis: '+vs.map(([k,v])=>k+' = '+fmt(v)).join(', '):'';
 const o=sim.out.join('\n');if($('out').textContent!==o){$('out').textContent=o;$('out').scrollTop=1e6}
-$('run').textContent=playing?'Pausar':prog&&sim.t>0?'Continuar':'Executar';mark()}
-function fail(e){if(!(e instanceof Erro))throw e;playing=false;err=e.line;prog=null;sim.set(false);say(`Linha ${e.line}: ${e.message}`,true);draw()}
-function ready(){if(prog)return true;err=0;try{const p=parse(ed.value);prog=p;sim.load(p);return true}catch(e){fail(e);return false}}
+$('run').textContent=playing?'Pausar':prog&&sim.t>0?'Continuar':'Executar';mark();lit()}
+function fail(e){if(!(e instanceof Erro))throw e;playing=false;prog=null;sim.set(false);if(mode==='flow'){badN=e.node??null;sim.node=null;const n=badN!=null&&node(badN);say((n?nome(n)+': ':'')+e.message,true)}else{err=e.line;say(`Linha ${e.line}: ${e.message}`,true)}draw()}
+const build=()=>mode==='flow'?compile(fl):parse(ed.value);
+function ready(){if(prog)return true;err=0;badN=null;try{const p=build();prog=p;sim.load(p);return true}catch(e){fail(e);return false}}
 function tick(){try{sim.tick();say(sim.line?`Linha ${sim.line}: ${sim.msg}`:sim.msg);return true}catch(e){fail(e);return false}}
 function loop(t){if(!playing)return;acc+=Math.min(.25,(t-lt)/1000)*+$('speed').value;lt=t;while(acc>=1&&playing){acc--;if(!tick())return}draw();requestAnimationFrame(loop)}
 $('run').onclick=()=>{if(playing){playing=false;draw();return}if(!ready())return;playing=true;acc=1;lt=performance.now();requestAnimationFrame(loop);draw()};
 $('step').onclick=()=>{playing=false;if(ready())tick();draw()};
-function reset(){playing=false;prog=null;err=0;sim=new Sim({cons:+$('cons').value,inflow:+$('inflow').value});say('Água e programa voltaram ao início.');draw()}
+function reset(){playing=false;prog=null;err=0;badN=null;sim=new Sim({cons:+$('cons').value,inflow:+$('inflow').value});say('Água e programa voltaram ao início.');draw()}
 $('reset').onclick=reset;
-function save(){try{localStorage.setItem('tanque-codigo',ed.value)}catch{}}
-function edited(){paint();save();const was=prog||playing;playing=false;prog=null;err=0;sim.line=0;sim.set(false);if(was||$('say').className)say('Código alterado. Execute para testar.');TESTS.forEach((_,i)=>{$('r'+i).textContent='Ainda não testado';$('r'+i).className='r'});draw()}
+const state=()=>({mode,code:ed.value,fl});
+function save(){try{sessionStorage.setItem('tanque',JSON.stringify(state()))}catch{}}
+function edited(){paint();touched()}
+function touched(){save();const was=prog||playing;playing=false;prog=null;err=0;badN=null;sim.line=0;sim.node=null;sim.set(false);if(was||$('say').className)say('Programa alterado. Execute para testar.');TESTS.forEach((_,i)=>{$('r'+i).textContent='Ainda não testado';$('r'+i).className='r'});if(mode==='flow')flow();draw()}
 ed.addEventListener('input',edited);
 function insert(s){ed.focus();if(!document.execCommand('insertText',false,s)){ed.setRangeText(s,ed.selectionStart,ed.selectionEnd,'end');edited()}}
 const indent=()=>/^ */.exec(ed.value.slice(ed.value.lastIndexOf('\n',ed.selectionStart-1)+1,ed.selectionStart))[0];
@@ -304,15 +401,20 @@ if(e.key==='}'&&ed.selectionStart===ed.selectionEnd){const v=ed.value,a=ed.selec
 if(j>=0){e.preventDefault();ed.setSelectionRange(ls,a);insert(/^ */.exec(v.slice(v.lastIndexOf('\n',j)+1))[0]+'}');return}}}
 if(e.key==='Enter'&&!e.isComposing&&!e.ctrlKey){e.preventDefault();const l=norm(ed.value.slice(ed.value.lastIndexOf('\n',ed.selectionStart-1)+1,ed.selectionStart)).trim();insert('\n'+indent()+(/((entao|faca|senao|inicio)|\{)$/.test(l)?'    ':''))}});
 $('pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=PAL[b.dataset.i][1].replace(/\n/g,'\n'+indent()),at=ed.selectionStart,k=s.indexOf('|');insert(s.replace('|',''));if(k>=0)ed.setSelectionRange(at+k,at+k)};
-$('ex').onchange=e=>{if(e.target.value==='')return;ed.focus();ed.select();insert(EX[e.target.value]);e.target.value='';reset();say('Exemplo carregado. Ctrl+Z traz seu código de volta.')};
+$('ex').onchange=e=>{if(e.target.value==='')return;const i=e.target.value;e.target.value='';if(mode==='flow'){keep();fl=JSON.parse(JSON.stringify(FEX[i]));sel=pend=null;touched();insp()}else{ed.focus();ed.select();insert(EX[i])}reset();say('Exemplo carregado. '+(mode==='flow'?'Desfazer':'Ctrl+Z')+' traz seu programa de volta.')};
+$('clear').onclick=()=>{if(mode==='flow'){if(fl.n.length){keep();fl={n:[],e:[]};sel=pend=null;touched();insp()}}else if(ed.value){ed.focus();ed.select();document.execCommand('delete')||(ed.value='',edited())}reset();say('Tudo limpo. '+(mode==='flow'?'Desfazer':'Ctrl+Z')+' traz seu programa de volta.')};
+function setMode(m){mode=m;const f=m==='flow';$('ed').hidden=$('pal').hidden=$('esl').hidden=f;$('fx').hidden=!f;$('mc').setAttribute('aria-pressed',!f);$('mf').setAttribute('aria-pressed',f);
+$('ex').innerHTML='<option value="">Exemplos…</option><option value="0">Com uma falha</option>'+(f?'':'<option value="3">Com uma falha, usando { }</option>')+'<option value="1">Sem repetição</option>';sel=pend=null;touched();insp()}
+$('mc').onclick=()=>{if(mode!=='code'){setMode('code');reset();say('Monte sua lógica e clique em Executar.')}};$('mf').onclick=()=>{if(mode!=='flow'){setMode('flow');reset();say('Monte sua lógica e clique em Executar.')}};
 for(const[i,k]of[['lo','O'],['ld','D'],['inflow','inflow'],['cons','cons']])$(i).oninput=e=>{sim[k]=+e.target.value;draw()};
-$('test').onclick=()=>{let p;err=0;try{p=parse(ed.value)}catch(e){fail(e);TESTS.forEach((_,i)=>{$('r'+i).textContent=`Corrija a linha ${e.line} antes de testar: ${e.message}`;$('r'+i).className='r'});return}
+$('test').onclick=()=>{let p;err=0;badN=null;try{p=build()}catch(e){fail(e);TESTS.forEach((_,i)=>{$('r'+i).textContent=(mode==='flow'?'Corrija o fluxograma antes de testar: ':`Corrija a linha ${e.line} antes de testar: `)+e.message;$('r'+i).className='r'});return}
 TESTS.forEach((t,i)=>{const m=check(p,t);$('r'+i).textContent=m?'Falhou. '+m:'Passou';$('r'+i).className='r'+(m?'':' pass')})};
 function escopo(){$('ed').classList.toggle('off',!$('esc').checked)}
 $('esc').onchange=()=>{escopo();try{localStorage.setItem('tanque-escopos',$('esc').checked?1:0)}catch{}};
-function start(d){d=d||{};let on=d.esc;if(on==null)try{on=localStorage.getItem('tanque-escopos')!=='0'}catch{on=true}$('esc').checked=on;escopo();let c=d.code;if(c==null)try{c=localStorage.getItem('tanque-codigo')}catch{}
-ed.value=c??EX[0];if(c!=null&&c!==EX[0])say('Seu último código está aqui. Execute para continuar.');if(d.sp)$('speed').value=d.sp;if(d.inflow!=null){$('inflow').value=d.inflow;$('cons').value=d.cons}
-sim=new Sim({cons:+$('cons').value,inflow:+$('inflow').value,...(d.D!=null?{D:d.D,O:d.O}:{})});paint();draw()}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({code:ed.value,esc:$('esc').checked,sp:$('speed').value,inflow:sim.inflow,cons:sim.cons,D:sim.D,O:sim.O}));
+function start(d){d=d||{};let on=d.esc;if(on==null)try{on=localStorage.getItem('tanque-escopos')!=='0'}catch{on=true}$('esc').checked=on;escopo();try{localStorage.removeItem('tanque-codigo')}catch{}
+if(d.code==null)try{Object.assign(d,JSON.parse(sessionStorage.getItem('tanque'))||{})}catch{}
+ed.value=d.code||'';if(d.fl&&Array.isArray(d.fl.n)&&Array.isArray(d.fl.e))fl=d.fl;if(d.sp)$('speed').value=d.sp;if(d.inflow!=null){$('inflow').value=d.inflow;$('cons').value=d.cons}
+sim=new Sim({cons:+$('cons').value,inflow:+$('inflow').value,...(d.D!=null?{D:d.D,O:d.O}:{})});paint();setMode(d.mode==='flow'?'flow':'code');say('Monte sua lógica e clique em Executar.')}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...state(),esc:$('esc').checked,sp:$('speed').value,inflow:sim.inflow,cons:sim.cons,D:sim.D,O:sim.O}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }</script></body></html>
